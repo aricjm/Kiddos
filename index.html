@@ -122,7 +122,7 @@
           <label class="search-box" for="activity-search">
             <span aria-hidden="true">⌕</span>
             <input id="activity-search" type="search" placeholder="Try “paint”, “outside”, or “counting”…" autocomplete="off">
-            <kbd>⌘ K</kbd>
+            <kbd id="search-shortcut-hint">⌘ K</kbd>
           </label>
           <div class="filter-row" id="category-filters" aria-label="Filter activities by category"></div>
           <div class="quick-filter-row" id="quick-filters" aria-label="Quick activity filters">
@@ -134,6 +134,9 @@
           <div class="library-count" id="library-count" aria-live="polite"></div>
           <p class="activity-state-key"><span class="favorite-badge" aria-hidden="true">♥</span> Favorite <span class="done-badge" aria-hidden="true">✓</span> Done before</p>
           <div class="activity-grid" id="activity-grid"></div>
+          <div class="library-more hidden" id="library-more">
+            <button type="button" class="load-more-button" id="load-more-button">Show more ideas</button>
+          </div>
           <div class="no-results hidden" id="no-results">
             <span aria-hidden="true">🕵️</span>
             <h2>No little adventures found</h2>

@@ -1483,6 +1483,11 @@ function initializeSettings() {
 }
 
 const categoryById = Object.fromEntries(categories.map(category => [category.id, category]));
+for (const activity of activities) {
+  const categoryName = categoryById[activity.category].name;
+  activity._searchText = [activity.title, activity.description, ...activity.materials, ...activity.steps, categoryName].join(" ").toLowerCase();
+  activity._blockSearchText = [activity.title, activity.description, ...activity.materials, categoryName].join(" ").toLowerCase();
+}
 const wheel = document.getElementById("wheel");
 const context = wheel.getContext("2d");
 const spinButton = document.getElementById("spin-button");
@@ -1492,6 +1497,8 @@ const filterContainer = document.getElementById("category-filters");
 const searchInput = document.getElementById("activity-search");
 let selectedCategory = "all";
 const activeQuickFilters = new Set();
+const libraryPageSize = 36;
+let libraryRenderLimit = libraryPageSize;
 let currentActivity = null;
 let wheelRotation = 0;
 let spinning = false;
@@ -1566,7 +1573,7 @@ function toggleActivityState(activityId, state) {
   else stateSet.add(activityId);
   saveActivityState();
   renderFilters();
-  renderActivities();
+  renderActivities({ resetLimit: false });
   updateResultActivityState();
   updateActivityDialogState(activityId);
   if (state === "done" && wheelSkipDone) {
@@ -1619,9 +1626,7 @@ function renderBlockedActivityOptions() {
   }
   const matches = activities.filter(activity => {
     if (categoryId !== "all" && activity.category !== categoryId) return false;
-    const category = categoryById[activity.category];
-    const searchable = [activity.title, activity.description, ...activity.materials, category.name].join(" ").toLowerCase();
-    return !query || searchable.includes(query);
+    return !query || activity._blockSearchText.includes(query);
   });
   const shown = matches.slice(0, 60);
   hint.textContent = matches.length > 60
@@ -1663,6 +1668,9 @@ function saveActivityBlocks() {
     document.getElementById("idea-result").classList.add("hidden");
     document.getElementById("idea-empty").classList.remove("hidden");
     document.getElementById("idea-empty").querySelector("p").textContent = "That idea is now blocked. Spin again to find another adventure.";
+  }
+  if (selectedCategory !== "all" && selectedCategory !== favoritesFilter && blockedCategories.has(selectedCategory)) {
+    selectedCategory = "all";
   }
   renderCategories();
   renderFilters();
@@ -1708,17 +1716,23 @@ function drawWheel() {
     const start = -Math.PI / 2 + index * slice;
     const end = start + slice;
     context.beginPath();
-    context.moveTo(center, center);
-    context.arc(center, center, radius, start, end);
-    context.closePath();
+    if (wheelCategories.length === 1) {
+      context.arc(center, center, radius, 0, Math.PI * 2);
+    } else {
+      context.moveTo(center, center);
+      context.arc(center, center, radius, start, end);
+      context.closePath();
+    }
     context.fillStyle = category.wheelColor;
     context.fill();
-    context.strokeStyle = "#fffdf9";
-    context.lineWidth = 5;
-    context.stroke();
-    const mid = start + slice / 2;
+    if (wheelCategories.length > 1) {
+      context.strokeStyle = "#fffdf9";
+      context.lineWidth = 5;
+      context.stroke();
+    }
+    const mid = wheelCategories.length === 1 ? -Math.PI / 2 : start + slice / 2;
     context.save();
-    context.translate(center + Math.cos(mid) * radius * .68, center + Math.sin(mid) * radius * .68);
+    context.translate(center + Math.cos(mid) * radius * (wheelCategories.length === 1 ? .6 : .68), center + Math.sin(mid) * radius * (wheelCategories.length === 1 ? .6 : .68));
     context.rotate(mid + Math.PI / 2);
     context.textAlign = "center";
     context.textBaseline = "middle";
@@ -1776,7 +1790,16 @@ function renderQuickFilters() {
   document.getElementById("clear-filters-button")?.classList.toggle("hidden", !hasActiveFilters);
 }
 
-function renderActivities() {
+function debounce(fn, wait = 140) {
+  let timerId = null;
+  return (...args) => {
+    if (timerId) clearTimeout(timerId);
+    timerId = window.setTimeout(() => fn(...args), wait);
+  };
+}
+
+function renderActivities({ resetLimit = true } = {}) {
+  if (resetLimit) libraryRenderLimit = libraryPageSize;
   const query = searchInput.value.trim().toLowerCase();
   const filtered = getAvailableActivities().filter(activity => {
     const matchesCategory = selectedCategory === "all"
@@ -1784,17 +1807,29 @@ function renderActivities() {
     const matchesQuick = (!activeQuickFilters.has("not-done") || !completedActivities.has(activity.id))
       && (!activeQuickFilters.has("quick") || isQuickActivity(activity))
       && (!activeQuickFilters.has("no-supplies") || isNoSuppliesActivity(activity));
-    const searchable = [activity.title, activity.description, ...activity.materials, ...activity.steps, categoryById[activity.category].name].join(" ").toLowerCase();
-    return matchesCategory && matchesQuick && (!query || searchable.includes(query));
+    return matchesCategory && matchesQuick && (!query || activity._searchText.includes(query));
   });
+  const shown = filtered.slice(0, libraryRenderLimit);
+  const remaining = filtered.length - shown.length;
   renderQuickFilters();
-  document.getElementById("library-count").textContent = `${filtered.length} ${filtered.length === 1 ? "little adventure" : "little adventures"}`;
+  document.getElementById("library-count").textContent = remaining > 0
+    ? `Showing ${shown.length} of ${filtered.length} little adventures`
+    : `${filtered.length} ${filtered.length === 1 ? "little adventure" : "little adventures"}`;
   document.getElementById("no-results").classList.toggle("hidden", filtered.length > 0);
   document.querySelector("#no-results p").textContent = selectedCategory === favoritesFilter && !query && activeQuickFilters.size === 0
     ? "Tap the heart on an activity to save it here."
     : "Try another search, clear a quick filter, or choose a different category.";
   document.getElementById("activity-grid").classList.toggle("hidden", filtered.length === 0);
-  document.getElementById("activity-grid").innerHTML = filtered.map(activity => {
+  const moreContainer = document.getElementById("library-more");
+  const loadMoreButton = document.getElementById("load-more-button");
+  if (moreContainer && loadMoreButton) {
+    moreContainer.classList.toggle("hidden", remaining <= 0);
+    if (remaining > 0) {
+      const nextBatch = Math.min(libraryPageSize, remaining);
+      loadMoreButton.textContent = `Show ${nextBatch} more (${remaining} remaining)`;
+    }
+  }
+  document.getElementById("activity-grid").innerHTML = shown.map(activity => {
     const category = categoryById[activity.category];
     const stateBadges = getActivityStateBadges(activity);
     const stateSummary = [favoriteActivities.has(activity.id) ? "favorite" : "", completedActivities.has(activity.id) ? "done before" : ""].filter(Boolean).join(", ");
@@ -2027,7 +2062,7 @@ function spinWheel() {
   recentSpunIds.push(activity.id);
   if (recentSpunIds.length > 8) recentSpunIds.shift();
   const sliceDegrees = 360 / availableCategories.length;
-  const targetDegrees = 360 - (categoryIndex + .5) * sliceDegrees;
+  const targetDegrees = availableCategories.length === 1 ? 0 : 360 - (categoryIndex + .5) * sliceDegrees;
   const currentDegrees = ((wheelRotation % 360) + 360) % 360;
   const extraDegrees = 360 * (5 + Math.floor(Math.random() * 3));
   const startRotation = wheelRotation;
@@ -2062,10 +2097,11 @@ function showActivity(activityId) {
   dialogTitle?.focus({ preventScroll: true });
 }
 
-drawWheel();
+const shortcutHint = document.getElementById("search-shortcut-hint");
+if (shortcutHint && !/(Mac|iPhone|iPad|iPod)/i.test(navigator.platform || navigator.userAgent)) {
+  shortcutHint.textContent = "Ctrl K";
+}
 renderCategories();
-renderFilters();
-renderActivities();
 initializeSettings();
 updateSpinAvailability();
 
@@ -2102,7 +2138,12 @@ document.getElementById("quick-filters").addEventListener("click", event => {
     renderActivities();
   }
 });
-searchInput.addEventListener("input", renderActivities);
+const debouncedRenderActivities = debounce(() => renderActivities(), 140);
+searchInput.addEventListener("input", debouncedRenderActivities);
+document.getElementById("load-more-button").addEventListener("click", () => {
+  libraryRenderLimit += libraryPageSize;
+  renderActivities({ resetLimit: false });
+});
 document.getElementById("activity-grid").addEventListener("click", event => {
   const card = event.target.closest("[data-activity]");
   if (card) showActivity(card.dataset.activity);
@@ -2165,7 +2206,8 @@ document.getElementById("blocked-categories").addEventListener("change", event =
   else blockedCategories.delete(checkbox.dataset.blockCategory);
   saveActivityBlocks();
 });
-document.getElementById("block-activity-search").addEventListener("input", renderBlockedActivityOptions);
+const debouncedRenderBlockedOptions = debounce(renderBlockedActivityOptions, 120);
+document.getElementById("block-activity-search").addEventListener("input", debouncedRenderBlockedOptions);
 document.getElementById("block-activity-category").addEventListener("change", renderBlockedActivityOptions);
 document.getElementById("blocked-activity-results").addEventListener("change", event => {
   const checkbox = event.target.closest("[data-block-activity]");
@@ -2185,9 +2227,10 @@ document.getElementById("emoji-grid").addEventListener("click", event => {
   const option = event.target.closest("[data-emoji]");
   if (option) selectEmoji(option.dataset.emoji);
 });
+const debouncedRenderEmojiGrid = debounce(renderEmojiGrid, 100);
 document.getElementById("emoji-search").addEventListener("input", event => {
   emojiSearchQuery = event.target.value;
-  renderEmojiGrid();
+  debouncedRenderEmojiGrid();
 });
 document.getElementById("use-avatar-button").addEventListener("click", () => saveAvatar(selectedEmoji));
 document.getElementById("copy-emoji-button").addEventListener("click", async () => {
@@ -2201,9 +2244,9 @@ document.getElementById("copy-emoji-button").addEventListener("click", async () 
 });
 document.addEventListener("keydown", event => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    if (settingsDialog.open || document.getElementById("activity-dialog").open) return;
     event.preventDefault();
     openLibrary("all");
     searchInput.focus();
   }
-  if (event.key === "Escape") document.getElementById("activity-dialog").close();
 });
