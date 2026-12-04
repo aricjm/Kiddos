@@ -132,9 +132,14 @@ h1 { margin-bottom: 9px; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; f
 .search-box input { flex: 1; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 12px; }
 .search-box input::placeholder { color: #a8a2a3; }
 .search-box kbd { padding: 4px 6px; border: 1px solid #ede7e3; border-radius: 6px; color: #a19b9a; font-size: 9px; }
-.filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 10px; }
 .filter-chip { min-height: 34px; padding: 0 13px; border: 1px solid #ede5db; border-radius: 20px; background: #fffefd; color: #77717a; font-size: 10px; font-weight: 700; cursor: pointer; transition: all .15s; }
 .filter-chip.active, .filter-chip:hover { border-color: #f18e7a; background: #fff0e7; color: #a45549; }
+.quick-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 0 0 14px; }
+.quick-filter-chip { min-height: 30px; padding: 0 11px; border: 1px dashed #e2d6c8; border-radius: 18px; background: #fffbf5; color: #6e676e; font-size: 10px; font-weight: 700; cursor: pointer; transition: all .15s; }
+.quick-filter-chip:hover { border-color: #9ec8b2; background: #f2f9f4; color: #3c6b50; }
+.quick-filter-chip[aria-pressed="true"] { border-style: solid; border-color: #7eb899; background: #e8f5ec; color: #356347; }
+.clear-filters-button { border: 0; background: none; padding: 4px 8px; color: #b56858; font-size: 10px; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .library-count { min-height: 15px; margin-bottom: 10px; color: #96908f; font-size: 10px; }
 .activity-state-key { display: flex; align-items: center; gap: 5px; margin: -4px 0 11px; color: #898287; font-size: 9px; }
 .activity-state-key span { margin-left: 8px; font-size: 12px; font-weight: 800; }
@@ -292,8 +297,10 @@ h1 { margin-bottom: 9px; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; f
   .search-box { height: 47px; gap: 8px; padding: 0 11px; }
   .search-box input { font-size: 11px; }
   .search-box kbd { display: none; }
-  .filter-row { gap: 6px; margin: 13px 0 12px; }
+  .filter-row { gap: 6px; margin: 13px 0 9px; }
   .filter-chip { min-height: 32px; padding: 0 10px; font-size: 9px; }
+  .quick-filter-row { gap: 6px; margin: 0 0 11px; }
+  .quick-filter-chip { min-height: 29px; padding: 0 9px; font-size: 9px; }
   .activity-grid { grid-template-columns: 1fr; gap: 10px; }
   .activity-card { display: grid; grid-template-columns: 90px 1fr; min-height: 112px; }
   .card-art { height: 100%; min-height: 112px; font-size: 40px; }

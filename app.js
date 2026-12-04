@@ -567,21 +567,191 @@ const nextActivityIdeas = {
   ]
 };
 
+const activityMaterialMatchers = [
+  [/\bpaper plate(s)?\b/, "Paper plate"],
+  [/\bcardboard tube(s)?\b|\brainstick tube\b/, "Cardboard tube"],
+  [/\bcardboard box(es)?\b|\bempty wrapped boxes\b|\bmailbox\b/, "Small clean cardboard box"],
+  [/\bcardboard\b/, "Clean flat cardboard"],
+  [/\bcupcake liner(s)?\b/, "Large paper cupcake liners"],
+  [/\btissue[- ]paper\b/, "Large tissue-paper pieces"],
+  [/\bsticky paper\b|\bcontact paper\b/, "Clear contact paper"],
+  [/\bpaper bag(s)?\b/, "Clean paper lunch bag"],
+  [/\bwrapping paper\b/, "Large wrapping or roll paper"],
+  [/\bplay[- ]?dough\b/, "Age-appropriate non-toxic playdough"],
+  [/\bwatercolor\b/, "Washable, non-toxic watercolor paints"],
+  [/\bwashable paint\b|\bpaint(ing|s)?\b/, "Washable, non-toxic paint"],
+  [/\bsponge\b/, "Clean large sponge"],
+  [/\bpainter'?s tape\b|\bpaper tape\b|\bremovable tape\b/, "Low-tack painter's or paper tape"],
+  [/\bglue stick\b|\bwashable glue\b|\bglue\b/, "Washable glue stick"],
+  [/\bsticker(s)?\b/, "Large child-safe stickers"],
+  [/\bchunky crayon(s)?\b|\bcrayon(s)?\b/, "Chunky washable crayons"],
+  [/\bmarker(s)?\b/, "Washable markers"],
+  [/\bpaintbrush(es)?\b|\bbroad brush\b|\bwater brush\b|\bbrush\b/, "Large paintbrush"],
+  [/\bribbon(s)?\b/, "Short, wide ribbons"],
+  [/\bpaper strip(s)?\b/, "Wide colored paper strips"],
+  [/\bpaper square(s)?\b|\bpaper shape(s)?\b|\bfelt shape(s)?\b|\b(triangles|rectangles)\b/, "Large pre-cut paper shapes"],
+  [/\bcolor card(s)?\b|\bcolored card(s)?\b|\bcolored floor paper(s)?\b/, "Large color cards or colored paper"],
+  [/\bnumber card(s)?\b/, "Large number cards"],
+  [/\bpicture card(s)?\b|\bweather card(s)?\b/, "Large picture cards"],
+  [/\bshape card(s)?\b/, "Large shape cards"],
+  [/\benvelope(s)?\b|\bpretend mail\b|\bpost office\b|\bpretend letter(s)?\b/, "Large paper and envelopes"],
+  [/\bgift tag(s)?\b/, "Large paper gift tags"],
+  [/\bbookmark\b/, "Wide paper strip for a bookmark"],
+  [/\b(holiday|christmas|picture|number|name) card(s)?\b/, "Sturdy paper or folded cards"],
+  [/\bpaper\b|\bdraw(ing|n)?\b|\bmenu\b|\bmap\b|\binvitation(s)?\b|\bsilhouette(s)?\b|\boutline\b|\bdoor art sign\b/, "Large paper"],
+  [/\bsock(s)?\b/, "Clean colorful socks"],
+  [/\bscarf\b|\bscarves\b/, "Lightweight scarf (grown-up supervised)"],
+  [/\btowel\b/, "Large clean towel"],
+  [/\bcloth\b|\bfabric\b/, "Short soft cloth"],
+  [/\bblanket\b/, "Soft blanket"],
+  [/\bcushion(s)?\b|\bpillow(s)?\b/, "Firm floor cushion or pillow"],
+  [/\blaundry basket\b|\bbasket\b/, "Lightweight laundry basket"],
+  [/\bsoft ball\b|\bplay ball\b|\bball\b/, "Large soft play ball"],
+  [/\bstuffed animal(s)?\b|\bstuffed friend(s)?\b|\bstuffed toy(s)?\b|\bteddy\b|\bplush\b/, "Large stuffed animal"],
+  [/\btoy car(s)?\b/, "Large toy cars"],
+  [/\btoy dinosaur(s)?\b|\bwoodland toy(s)?\b|\btoy animal(s)?\b|\bsea creature(s)?\b|\btoy(s)?\b/, "Large, age-safe toys"],
+  [/\bblock(s)?\b/, "Large age-appropriate blocks"],
+  [/\bpuzzle\b/, "Large-piece age-appropriate puzzle"],
+  [/\bpicture book(s)?\b|\bstorybook\b|\bholiday book\b|\bholiday picture\b|\bbook\b/, "Sturdy picture book"],
+  [/\bmirror\b/, "Shatter-safe mirror"],
+  [/\brainstick\b/, "Sealed rainstick (grown-up held)"],
+  [/\bshaker\b|\bsound jar\b/, "Sealed shaker jar (grown-up held)"],
+  [/\b(soft|gentle) bell\b|\bchime\b/, "Soft bell or chime (grown-up held)"],
+  [/\bcontainer(s)?\b|\blid(s)?\b/, "Large clean containers with matching lids"],
+  [/\bplay food\b|\btoy dish(es)?\b|\btea party\b/, "Large play food or toy dishes"],
+  [/\bwatering can\b/, "Empty lightweight watering can"],
+  [/\bfallen leaves\b|\bfallen leaf\b|\bleaf\b/, "Clean, safe fallen leaves"],
+  [/\bfavorite song\b|\bcarol\b|\bmusic\b/, "Familiar music (optional)"],
+  [/\bbubble(s)?\b/, "Bubble solution and wand (grown-up held)"],
+  [/\bsnow globe\b/, "Securely sealed snow globe (grown-up held)"],
+  [/\bplay ?carton(s)?\b|\bempty carton(s)?\b/, "Empty clean cartons"],
+  [/\bbanana(s)?\b/, "Ripe banana"],
+  [/\byogurt\b/, "Plain or favorite yogurt"],
+  [/\boatmeal\b|\boats\b/, "Cooled cooked oatmeal"],
+  [/\bcinnamon\b/, "Tiny pinch of cinnamon"],
+  [/\bapplesauce\b/, "Unsweetened applesauce"],
+  [/\bsweet potato\b/, "Fully cooked, cooled sweet potato"],
+  [/\bpumpkin\b/, "Plain pumpkin puree"],
+  [/\bpear(s)?\b/, "Soft ripe pear (safely cut)"],
+  [/\bapple\b/, "Soft cooked or finely prepared apple"],
+  [/\bpeach(es)?\b/, "Soft ripe peach (safely cut)"],
+  [/\bmelon\b/, "Soft melon pieces (safely cut)"],
+  [/\bmango\b/, "Smooth mango puree"],
+  [/\bberr(y|ies)\b|\bblueberr(y|ies)\b|\bstrawberr(y|ies)\b/, "Soft squished berries (age-safe)"],
+  [/\bavocado\b/, "Ripe mashed avocado"],
+  [/\bhummus\b/, "Smooth hummus"],
+  [/\bcottage cheese\b/, "Cottage cheese"],
+  [/\bricotta\b/, "Ricotta cheese"],
+  [/\bpancake(s)?\b/, "Cooled soft pancake"],
+  [/\btoast\b|\bbread\b/, "Cooled soft toast or bread"],
+  [/\bpita\b/, "Small soft pita"],
+  [/\btortilla\b|\bquesadilla\b/, "Soft tortilla and shredded cheese"],
+  [/\bbagel\b|\bcream cheese\b/, "Soft bagel piece and cream cheese"],
+  [/\brice cake\b/, "Soft age-appropriate rice cake"],
+  [/\bpasta\b/, "Cooled soft cooked pasta"],
+  [/\brice\b/, "Cooled soft cooked rice"],
+  [/\bpolenta\b|\bcornmeal\b/, "Cooled soft cooked polenta or cornmeal"],
+  [/\blentil(s)?\b|\bbean(s)?\b/, "Well-cooked soft beans or lentils"],
+  [/\bpeas\b/, "Soft fully cooked peas"],
+  [/\bcarrot(s)?\b/, "Soft cooked carrots"],
+  [/\bzucchini\b/, "Soft cooked zucchini"],
+  [/\bbroccoli\b/, "Soft cooked broccoli"],
+  [/\bsquash\b/, "Soft cooked squash"],
+  [/\bbeet(s)?\b/, "Fully cooked beet mash"],
+  [/\btofu\b/, "Soft tofu pieces"],
+  [/\begg\b/, "Fully cooked soft egg"],
+  [/\bsoup\b/, "Cooled toddler-safe soup"],
+  [/\bcocoa\b/, "Small pinch of cocoa powder"],
+  [/\bcheese\b|\bfestive spread\b/, "Mild shredded or soft cheese"],
+  [/\bsoft fruit\b|\bfruit\b/, "Safely prepared soft fruit"],
+  [/\bvegetable(s)?\b|\bveggie(s)?\b/, "Safely prepared soft vegetables"],
+  [/\bsnack(?! time)\b/, "Grown-up-prepared, allergy-safe snack"],
+  [/\bsun hat\b/, "Sun hat and weather-appropriate clothes"]
+];
+
+function inferActivityTime(categoryId, title, description) {
+  const text = `${title} ${description}`.toLowerCase();
+  if (/\b(collage|mosaic|town|cardboard|puppet|handprint|sponge[- ]print|wrapping paper|paper chain|suncatcher|bakery|playdough|play-dough|mobile|banner)\b/.test(text)) {
+    return "20 min";
+  }
+  if (/\b(hello|goodbye|wave|clap|tick|breeze|air|mirror|breath|toe wiggle|finger-to-thumb|window|sky|cloud|frost|snowfall|sunlight|daylight|bird call|moon lookout|wall push|reach|thank a stuffed|kind word|clock|distance|shadow)\b/.test(text)) {
+    return "5 min";
+  }
+  if (categoryId === "crafts" || categoryId === "imagination" || /\b(paint|draw|trace|fold|stamp|pretend|obstacle|trail|pancake|quesadilla|sandwich)\b/.test(text)) {
+    return "15 min";
+  }
+  return "10 min";
+}
+
+function classifyChristmasSubcategory(title, description) {
+  const text = `${title} ${description}`.toLowerCase();
+  if (/\b(scent|smell|window watch|book look|lights|goodnight|memory chat|thankful|shape noticing|tree color search)\b/.test(text)) return "quiet";
+  if (/\b(snack plate|oatmeal|oats|banana|yogurt|pancake|applesauce|toast|soup|pita|festive spread|fruit color cup|fruit gift)\b/.test(text)) return "cook";
+  if (/\b(carol|sing|clap-along|rhythm|hum|song)\b/.test(text)) return "music";
+  if (/\b(stretch|walk|sway|dance|freeze|parade|march|delivery route|moves|movement)\b/.test(text)) return "move";
+  if (/\b(count|match|sort|sequence|compare|letter hunt|number|pattern|order|up and down)\b/.test(text)) return "learn";
+  if (/\b(pretend|story|imagine|mail|party|train|welcome center|hotel|post office|sleigh ride|kindness mission|wish)\b/.test(text)) return "imagination";
+  return "crafts";
+}
+
+function extractActivityMaterials(categoryId, title, description) {
+  const text = `${title} ${description}`.toLowerCase();
+  const materials = [];
+  const addMaterial = item => {
+    if (!materials.includes(item)) materials.push(item);
+  };
+  const hasSpecificPaper = () => materials.some(item => /paper|card|plate|bag|box|tube|bookmark|tag|envelope/i.test(item));
+  for (const [pattern, label] of activityMaterialMatchers) {
+    if (label === "Large paper" && hasSpecificPaper()) continue;
+    if (pattern.test(text)) addMaterial(label);
+  }
+  if (/\bpuppet\b/.test(text) && !materials.includes("Clean colorful socks") && !materials.includes("Clean paper lunch bag")) {
+    addMaterial("Friendly hand or sock puppet");
+  }
+  if (/\b(draw|drawing|color in|color the|color a|coloring|trace|tracing)\b/.test(text)) {
+    if (!hasSpecificPaper()) addMaterial("Large paper");
+    if (!materials.some(item => /crayon|marker|paint/i.test(item))) addMaterial("Chunky washable crayons");
+  }
+  if (/\b(paper chain|garland|wreath)\b/.test(text) && !materials.includes("Washable glue stick")) {
+    addMaterial("Washable glue stick or paper tape");
+  }
+  const effectiveCategory = categoryId === "christmas" ? classifyChristmasSubcategory(title, description) : categoryId;
+  if (effectiveCategory === "cook") {
+    if (!materials.some(item => /plate|cup|bowl/i.test(item))) addMaterial(/\bplate\b/.test(text) ? "Small plate" : /\bcup\b/.test(text) ? "Small clear cup" : "Small bowl");
+    if (!materials.some(item => /spoon|fork/i.test(item)) && /\b(stir|mash|mix|swirl|spoon|scoop)\b/.test(text)) {
+      addMaterial(/\bfork\b/.test(text) ? "Child-safe fork" : "Child-size spoon");
+    }
+  }
+  if (materials.length > 0) return materials;
+  if (/\b(window|indoors)\b/.test(text)) return ["Closed window view", "Comfortable spot with a grown-up"];
+  if (/\b(outdoor|outside|sky|cloud|wind|breeze|rain|bird|squirrel|snail|frog|butterfly|fallen leaf|fallen leaves|flower|puddle|shadow|evergreen|sidewalk)\b/.test(text)) {
+    return ["Safe outdoor spot or closed window", "Weather-appropriate clothes"];
+  }
+  if (/\b(sing|hum|clap|whisper|listen|sound|rhyme|hello|goodbye|story|imagine|pretend|voice|guess|tap|air|breath|wiggle|kind word|memory|smell|scent)\b/.test(text)) {
+    return ["Just you and your little one!"];
+  }
+  if (effectiveCategory === "move") return ["Clear, level, non-slip space"];
+  if (effectiveCategory === "quiet") return ["Comfortable, clear spot to sit"];
+  return [...activityRecipes[effectiveCategory].materials];
+}
+
 function createCategoryActivities(categoryId, ideas) {
-  const recipe = activityRecipes[categoryId];
-  return ideas.map(([id, title, emoji, description], index) => {
-    const steps = recipe.steps.map(step => step.replaceAll("{title}", title));
+  return ideas.map(([id, title, emoji, description, overrides]) => {
+    const recipeKey = categoryId === "christmas" ? classifyChristmasSubcategory(title, description) : categoryId;
+    const recipe = activityRecipes[recipeKey];
+    const materials = overrides?.materials ? [...overrides.materials] : extractActivityMaterials(categoryId, title, description);
+    const steps = (overrides?.steps || recipe.steps).map(step => step.replaceAll("{title}", title));
     return {
       id,
       category: categoryId,
       title,
       emoji,
-      time: categoryId === "imagination" || categoryId === "crafts" || categoryId === "christmas" ? "15 min" : "10 min",
+      time: overrides?.time || inferActivityTime(categoryId, title, description),
       age: "Ages 2+",
       description,
-      materials: [...recipe.materials],
+      materials,
       steps,
-      tip: recipe.tip
+      tip: overrides?.tip || (categoryId === "christmas" && recipeKey === "crafts" ? activityRecipes.christmas.tip : recipe.tip)
     };
   });
 }
@@ -1292,6 +1462,8 @@ function initializeSettings() {
       const parsedPrefs = JSON.parse(savedWheelPrefs);
       if (typeof parsedPrefs.sound === "boolean") wheelSoundEnabled = parsedPrefs.sound;
       if (typeof parsedPrefs.celebration === "boolean") wheelCelebrationEnabled = parsedPrefs.celebration;
+      if (typeof parsedPrefs.skipDone === "boolean") wheelSkipDone = parsedPrefs.skipDone;
+      if (typeof parsedPrefs.noSuppliesOnly === "boolean") wheelNoSuppliesOnly = parsedPrefs.noSuppliesOnly;
     }
   } catch (error) {
     console.error("Could not load saved wheel preferences.", error);
@@ -1319,11 +1491,15 @@ const homeCategories = document.getElementById("home-categories");
 const filterContainer = document.getElementById("category-filters");
 const searchInput = document.getElementById("activity-search");
 let selectedCategory = "all";
+const activeQuickFilters = new Set();
 let currentActivity = null;
 let wheelRotation = 0;
 let spinning = false;
 let wheelSoundEnabled = true;
 let wheelCelebrationEnabled = true;
+let wheelSkipDone = false;
+let wheelNoSuppliesOnly = false;
+const recentSpunIds = [];
 let wheelAudioContext = null;
 let spinTickFrame = null;
 let celebrationCleanupTimer = null;
@@ -1333,12 +1509,31 @@ let favoriteActivities = new Set();
 let completedActivities = new Set();
 const favoritesFilter = "favorites";
 
+function isQuickActivity(activity) {
+  return Number.parseInt(activity.time, 10) <= 10;
+}
+
+function isNoSuppliesActivity(activity) {
+  return activity.materials.every(item => {
+    const text = item.toLowerCase();
+    return text.includes("(optional)") || /\b(just your hands|just your voices|just you and your little one|clear.*space|comfortable.*space|comfortable.*spot|open.*space|space to move|space to stretch|clear.*path|familiar.*room|window|weather-appropriate|safe path|safe outdoor|sturdy wall|everyday sounds)\b/.test(text);
+  });
+}
+
 function isActivityBlocked(activity) {
   return blockedCategories.has(activity.category) || blockedActivities.has(activity.id);
 }
 
 function getAvailableActivities() {
   return activities.filter(activity => !isActivityBlocked(activity));
+}
+
+function getWheelActivities() {
+  return getAvailableActivities().filter(activity => {
+    if (wheelSkipDone && completedActivities.has(activity.id)) return false;
+    if (wheelNoSuppliesOnly && !isNoSuppliesActivity(activity)) return false;
+    return true;
+  });
 }
 
 function saveActivityState() {
@@ -1374,6 +1569,10 @@ function toggleActivityState(activityId, state) {
   renderActivities();
   updateResultActivityState();
   updateActivityDialogState(activityId);
+  if (state === "done" && wheelSkipDone) {
+    drawWheel();
+    updateSpinAvailability();
+  }
 }
 
 function updateActivityDialogState(activityId) {
@@ -1437,10 +1636,13 @@ function renderBlockedActivityOptions() {
 
 function updateSpinAvailability() {
   const hasAvailableActivity = getAvailableActivities().length > 0;
-  spinButton.disabled = spinning || !hasAvailableActivity;
+  const hasWheelActivity = getWheelActivities().length > 0;
+  spinButton.disabled = spinning || !hasWheelActivity;
   if (!hasAvailableActivity && !spinning) {
     spinStatus.textContent = "All activities are blocked. Change your activity settings to spin again.";
-  } else if (hasAvailableActivity && spinStatus.textContent.startsWith("All activities are blocked.")) {
+  } else if (!hasWheelActivity && !spinning) {
+    spinStatus.textContent = "No ideas match your wheel filters in Settings. Adjust them to spin again.";
+  } else if (hasWheelActivity && (spinStatus.textContent.startsWith("All activities are blocked.") || spinStatus.textContent.startsWith("No ideas match your wheel filters"))) {
     spinStatus.textContent = "A fun surprise is just a spin away!";
   }
 }
@@ -1475,9 +1677,9 @@ function drawWheel() {
   const size = wheel.width;
   const center = size / 2;
   const radius = size / 2 - 12;
-  const availableActivities = getAvailableActivities();
+  const wheelActivities = getWheelActivities();
   const wheelCategories = categories.filter(category =>
-    availableActivities.some(activity => activity.category === category.id)
+    wheelActivities.some(activity => activity.category === category.id)
   );
   const slice = wheelCategories.length ? (Math.PI * 2) / wheelCategories.length : 0;
   context.clearRect(0, 0, size, size);
@@ -1566,19 +1768,31 @@ function renderFilters() {
     }).join("");
 }
 
+function renderQuickFilters() {
+  document.querySelectorAll("[data-quick-filter]").forEach(button => {
+    button.setAttribute("aria-pressed", String(activeQuickFilters.has(button.dataset.quickFilter)));
+  });
+  const hasActiveFilters = selectedCategory !== "all" || activeQuickFilters.size > 0 || searchInput.value.trim().length > 0;
+  document.getElementById("clear-filters-button")?.classList.toggle("hidden", !hasActiveFilters);
+}
+
 function renderActivities() {
   const query = searchInput.value.trim().toLowerCase();
   const filtered = getAvailableActivities().filter(activity => {
     const matchesCategory = selectedCategory === "all"
       || (selectedCategory === favoritesFilter ? favoriteActivities.has(activity.id) : activity.category === selectedCategory);
+    const matchesQuick = (!activeQuickFilters.has("not-done") || !completedActivities.has(activity.id))
+      && (!activeQuickFilters.has("quick") || isQuickActivity(activity))
+      && (!activeQuickFilters.has("no-supplies") || isNoSuppliesActivity(activity));
     const searchable = [activity.title, activity.description, ...activity.materials, ...activity.steps, categoryById[activity.category].name].join(" ").toLowerCase();
-    return matchesCategory && (!query || searchable.includes(query));
+    return matchesCategory && matchesQuick && (!query || searchable.includes(query));
   });
+  renderQuickFilters();
   document.getElementById("library-count").textContent = `${filtered.length} ${filtered.length === 1 ? "little adventure" : "little adventures"}`;
   document.getElementById("no-results").classList.toggle("hidden", filtered.length > 0);
-  document.querySelector("#no-results p").textContent = selectedCategory === favoritesFilter && !query
+  document.querySelector("#no-results p").textContent = selectedCategory === favoritesFilter && !query && activeQuickFilters.size === 0
     ? "Tap the heart on an activity to save it here."
-    : "Try another search or choose a different category.";
+    : "Try another search, clear a quick filter, or choose a different category.";
   document.getElementById("activity-grid").classList.toggle("hidden", filtered.length === 0);
   document.getElementById("activity-grid").innerHTML = filtered.map(activity => {
     const category = categoryById[activity.category];
@@ -1625,6 +1839,8 @@ function syncWheelPrefControls() {
   const quickToggle = document.getElementById("wheel-sound-toggle");
   const soundCheckbox = document.getElementById("pref-wheel-sound");
   const celebrationCheckbox = document.getElementById("pref-wheel-celebration");
+  const skipDoneCheckbox = document.getElementById("pref-wheel-skip-done");
+  const noSuppliesCheckbox = document.getElementById("pref-wheel-no-supplies");
   if (quickToggle) {
     const label = wheelSoundEnabled ? "Mute wheel sound" : "Unmute wheel sound";
     const title = wheelSoundEnabled ? "Wheel sound on (click to mute)" : "Wheel sound off (click to unmute)";
@@ -1634,6 +1850,8 @@ function syncWheelPrefControls() {
   }
   if (soundCheckbox) soundCheckbox.checked = wheelSoundEnabled;
   if (celebrationCheckbox) celebrationCheckbox.checked = wheelCelebrationEnabled;
+  if (skipDoneCheckbox) skipDoneCheckbox.checked = wheelSkipDone;
+  if (noSuppliesCheckbox) noSuppliesCheckbox.checked = wheelNoSuppliesOnly;
 }
 
 function saveWheelPrefs(showStatus = true) {
@@ -1641,7 +1859,9 @@ function saveWheelPrefs(showStatus = true) {
   try {
     localStorage.setItem("littleDayMakersWheelPrefs", JSON.stringify({
       sound: wheelSoundEnabled,
-      celebration: wheelCelebrationEnabled
+      celebration: wheelCelebrationEnabled,
+      skipDone: wheelSkipDone,
+      noSuppliesOnly: wheelNoSuppliesOnly
     }));
     if (showStatus) {
       document.getElementById("settings-status").textContent = "Wheel preferences saved on this device.";
@@ -1786,8 +2006,9 @@ function triggerCelebration() {
 
 function spinWheel() {
   if (spinning) return;
+  const wheelActivities = getWheelActivities();
   const availableCategories = categories.filter(category =>
-    getAvailableActivities().some(activity => activity.category === category.id)
+    wheelActivities.some(activity => activity.category === category.id)
   );
   if (!availableCategories.length) {
     updateSpinAvailability();
@@ -1799,8 +2020,12 @@ function spinWheel() {
   if (wheelSoundEnabled) getWheelAudioContext();
   const category = availableCategories[Math.floor(Math.random() * availableCategories.length)];
   const categoryIndex = availableCategories.indexOf(category);
-  const options = getAvailableActivities().filter(activity => activity.category === category.id);
+  const categoryOptions = wheelActivities.filter(activity => activity.category === category.id);
+  const freshOptions = categoryOptions.filter(activity => !recentSpunIds.includes(activity.id));
+  const options = freshOptions.length ? freshOptions : categoryOptions;
   const activity = options[Math.floor(Math.random() * options.length)];
+  recentSpunIds.push(activity.id);
+  if (recentSpunIds.length > 8) recentSpunIds.shift();
   const sliceDegrees = 360 / availableCategories.length;
   const targetDegrees = 360 - (categoryIndex + .5) * sliceDegrees;
   const currentDegrees = ((wheelRotation % 360) + 360) % 360;
@@ -1860,6 +2085,23 @@ filterContainer.addEventListener("click", event => {
   renderFilters();
   renderActivities();
 });
+document.getElementById("quick-filters").addEventListener("click", event => {
+  const quickButton = event.target.closest("[data-quick-filter]");
+  if (quickButton) {
+    const key = quickButton.dataset.quickFilter;
+    if (activeQuickFilters.has(key)) activeQuickFilters.delete(key);
+    else activeQuickFilters.add(key);
+    renderActivities();
+    return;
+  }
+  if (event.target.closest("#clear-filters-button")) {
+    selectedCategory = "all";
+    activeQuickFilters.clear();
+    searchInput.value = "";
+    renderFilters();
+    renderActivities();
+  }
+});
 searchInput.addEventListener("input", renderActivities);
 document.getElementById("activity-grid").addEventListener("click", event => {
   const card = event.target.closest("[data-activity]");
@@ -1892,6 +2134,18 @@ document.getElementById("pref-wheel-sound").addEventListener("change", event => 
 document.getElementById("pref-wheel-celebration").addEventListener("change", event => {
   wheelCelebrationEnabled = event.target.checked;
   saveWheelPrefs();
+});
+document.getElementById("pref-wheel-skip-done").addEventListener("change", event => {
+  wheelSkipDone = event.target.checked;
+  saveWheelPrefs();
+  drawWheel();
+  updateSpinAvailability();
+});
+document.getElementById("pref-wheel-no-supplies").addEventListener("change", event => {
+  wheelNoSuppliesOnly = event.target.checked;
+  saveWheelPrefs();
+  drawWheel();
+  updateSpinAvailability();
 });
 document.getElementById("open-result-button").addEventListener("click", () => currentActivity && showActivity(currentActivity.id));
 document.getElementById("dialog-close").addEventListener("click", () => document.getElementById("activity-dialog").close());

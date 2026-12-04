@@ -125,6 +125,12 @@
             <kbd>⌘ K</kbd>
           </label>
           <div class="filter-row" id="category-filters" aria-label="Filter activities by category"></div>
+          <div class="quick-filter-row" id="quick-filters" aria-label="Quick activity filters">
+            <button type="button" class="quick-filter-chip" data-quick-filter="not-done" aria-pressed="false">⏳ Not done yet</button>
+            <button type="button" class="quick-filter-chip" data-quick-filter="quick" aria-pressed="false">⚡ Quick (5–10 min)</button>
+            <button type="button" class="quick-filter-chip" data-quick-filter="no-supplies" aria-pressed="false">🙌 No supplies needed</button>
+            <button type="button" class="clear-filters-button hidden" id="clear-filters-button">Reset filters</button>
+          </div>
           <div class="library-count" id="library-count" aria-live="polite"></div>
           <p class="activity-state-key"><span class="favorite-badge" aria-hidden="true">♥</span> Favorite <span class="done-badge" aria-hidden="true">✓</span> Done before</p>
           <div class="activity-grid" id="activity-grid"></div>
@@ -178,8 +184,8 @@
         <section class="settings-section" aria-labelledby="wheel-effects-heading">
           <div class="settings-section-heading">
             <div>
-              <h3 id="wheel-effects-heading">Wheel sound &amp; celebration</h3>
-              <p>Turn gentle spin sounds or landing confetti on or off anytime.</p>
+              <h3 id="wheel-effects-heading">Wheel sound, celebration &amp; spin filters</h3>
+              <p>Customize spin sounds, landing confetti, and which ideas the wheel picks from.</p>
             </div>
           </div>
           <div class="wheel-pref-list">
@@ -190,6 +196,14 @@
             <label class="blocked-category">
               <input type="checkbox" id="pref-wheel-celebration" checked>
               <span><b>🎉 Landing celebration</b><small>Festive pastel confetti burst when an adventure is picked</small></span>
+            </label>
+            <label class="blocked-category">
+              <input type="checkbox" id="pref-wheel-skip-done">
+              <span><b>🆕 Skip "done before" ideas</b><small>Only spin activities you haven't marked as done yet</small></span>
+            </label>
+            <label class="blocked-category">
+              <input type="checkbox" id="pref-wheel-no-supplies">
+              <span><b>🙌 No-supplies ideas only</b><small>Spin only zero-prep ideas that need no extra supplies</small></span>
             </label>
           </div>
         </section>
