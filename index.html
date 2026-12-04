@@ -36,6 +36,7 @@
               <p class="welcome-copy">A little spin, a big adventure. Pick an idea and make a memory together.</p>
             </div>
             <div class="name-stickers" aria-label="For Adalynn and Lillian">
+              <span class="home-avatar" id="home-avatar" aria-label="Selected family avatar">🌟</span>
               <span class="sticker sticker-peach">For Adalynn <b>♡</b></span>
               <span class="sticker sticker-lilac">and Lillian <b>♡</b></span>
             </div>
@@ -49,7 +50,7 @@
               </div>
               <div class="wheel-wrap">
                 <span class="wheel-pointer" aria-hidden="true"></span>
-                <canvas id="wheel" width="520" height="520" role="img" aria-label="Wheel with six activity categories: arts and crafts, physical activities, learning, cooking, games, and music and dance."></canvas>
+                <canvas id="wheel" width="520" height="520" role="img" aria-label="Wheel with nine activity categories: arts and crafts, physical activities, learning, cooking, games, music and dance, imagination, nature and outdoors, and quiet time."></canvas>
                 <div class="wheel-center" aria-hidden="true"><span>let's</span><b>go!</b><i>✦</i></div>
               </div>
               <button id="spin-button" class="spin-button"><span aria-hidden="true">✦</span> SPIN FOR AN IDEA <span aria-hidden="true">✦</span></button>
@@ -120,12 +121,55 @@
         </section>
       </main>
 
+      <button class="settings-button" id="settings-button" type="button" aria-label="Settings" title="Settings">⚙️</button>
       <footer class="footer"><span>little day <b>makers</b> <span aria-hidden="true">✿</span></span><span>Small moments make the sweetest memories.</span></footer>
     </div>
 
     <dialog class="activity-dialog" id="activity-dialog" aria-labelledby="dialog-title">
       <button class="dialog-close" id="dialog-close" type="button" aria-label="Close activity details">×</button>
       <div class="dialog-content" id="dialog-content"></div>
+    </dialog>
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <button class="dialog-close" id="settings-close" type="button" aria-label="Close settings">×</button>
+      <div class="settings-content">
+        <p class="eyebrow"><span class="sparkle">✦</span> MAKE IT YOURS</p>
+        <h2 id="settings-title">Little day settings</h2>
+        <p class="settings-intro">Pick a family avatar and explore the emojis you can use in the app.</p>
+        <p class="settings-status" id="settings-status" aria-live="polite"></p>
+
+        <section class="settings-section" aria-labelledby="avatar-heading">
+          <div class="settings-section-heading">
+            <div>
+              <h3 id="avatar-heading">Choose your family avatar</h3>
+              <p>Pick a favorite to show beside Adalynn and Lillian.</p>
+            </div>
+            <span class="current-avatar" id="current-avatar" aria-label="Current avatar">🌟</span>
+          </div>
+          <div class="avatar-grid" id="avatar-grid" aria-label="Avatar choices"></div>
+        </section>
+
+        <section class="settings-section emoji-section" aria-labelledby="emoji-heading">
+          <div class="settings-section-heading">
+            <div>
+              <h3 id="emoji-heading">Emoji library</h3>
+              <p>Browse, search, or tap an emoji to preview it.</p>
+            </div>
+            <span class="emoji-count" id="emoji-count"></span>
+          </div>
+          <label class="emoji-search" for="emoji-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="emoji-search" type="search" placeholder="Search or paste an emoji…" autocomplete="off">
+          </label>
+          <div class="emoji-filters" id="emoji-filters" aria-label="Emoji groups"></div>
+          <div class="emoji-grid" id="emoji-grid" aria-label="Available emojis"></div>
+          <div class="emoji-selection">
+            <span class="emoji-preview" id="emoji-preview" aria-hidden="true">🌟</span>
+            <span class="emoji-selection-label" id="emoji-selection-label">Choose an emoji</span>
+            <button type="button" class="copy-emoji-button" id="copy-emoji-button" disabled>Copy</button>
+            <button type="button" class="use-avatar-button" id="use-avatar-button" disabled>Use as avatar</button>
+          </div>
+        </section>
+      </div>
     </dialog>
     <script src="app.js"></script>
   </body>

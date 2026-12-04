@@ -1,10 +1,13 @@
 const categories = [
   { id: "crafts", name: "Arts & crafts", shortName: "Arts & crafts", emoji: "🎨", color: "#ffe0d2", wheelColor: "#f7a58f", text: "#6d4543", description: "Make something magical" },
-  { id: "move", name: "Physical activities", shortName: "Physical activities", emoji: "🌈", color: "#e5ddf6", wheelColor: "#bfa9e3", text: "#514769", description: "Wiggle, dance, and go" },
+  { id: "move", name: "Physical activities", shortName: "Physical activities", emoji: "🏒", color: "#e5ddf6", wheelColor: "#bfa9e3", text: "#514769", description: "Wiggle, dance, and go" },
   { id: "learn", name: "Learning", shortName: "Learning", emoji: "🔎", color: "#dcecfb", wheelColor: "#9bc8e9", text: "#3d586b", description: "Curious minds welcome" },
   { id: "cook", name: "Cooking", shortName: "Cooking", emoji: "🥣", color: "#ffedbf", wheelColor: "#f3ce77", text: "#68552f", description: "Mix up some yum" },
   { id: "games", name: "Games", shortName: "Games", emoji: "🧩", color: "#dcefe1", wheelColor: "#9fd2b2", text: "#405a49", description: "Play a game together" },
-  { id: "music", name: "Music & dance", shortName: "Music & dance", emoji: "🎶", color: "#f8dcec", wheelColor: "#e5acd1", text: "#68465f", description: "Sing, sway, and play" }
+  { id: "music", name: "Music & dance", shortName: "Music & dance", emoji: "🎶", color: "#f8dcec", wheelColor: "#e5acd1", text: "#68465f", description: "Sing, sway, and play" },
+  { id: "imagination", name: "Imagination", shortName: "Imagination", emoji: "🧚", color: "#ece3fb", wheelColor: "#c5aee9", text: "#55466c", description: "Pretend, wonder, and dream" },
+  { id: "nature", name: "Nature & Outdoors", shortName: "Nature & Outdoors", emoji: "🌳", color: "#e3efdc", wheelColor: "#a8ce91", text: "#465b3e", description: "Explore the world outside" },
+  { id: "quiet", name: "Quiet Time", shortName: "Quiet Time", emoji: "🌙", color: "#e4e9fb", wheelColor: "#aeb9e9", text: "#46516f", description: "Rest, read, and recharge" }
 ];
 
 const activities = [
@@ -167,10 +170,183 @@ const additionalActivities = [
     ["instrument-picture-match", "Match the Instrument Picture", "🎺", "10 min", "Look at instrument pictures and make a gentle pretend sound for each one.", ["Picture book showing musical instruments"], ["Look through an age-appropriate picture book together.", "Point to an instrument and say its name if you know it.", "Make a soft pretend sound or movement that could go with it.", "Let your child choose another picture to explore."], "Use a sturdy picture book and keep pretend sounds comfortable; no instruments are required."],
     ["goodnight-lullaby", "Soft Goodnight Tune", "🌜", "5 min", "Wind down with a quiet made-up lullaby and a slow rocking sway.", ["Just your voice", "Comfortable place to sit"], ["Sit together in a comfortable place.", "Hum a soft, simple tune or make up a quiet goodnight song.", "Sway gently only if your child enjoys it.", "Finish quietly and let your child choose whether to sing again."], "Keep the child safely seated with a grown-up; avoid rocking furniture, and stop if motion is uncomfortable."],
     ["make-a-family-band", "Family Living-Room Band", "🎸", "10 min", "Make a tiny family band using voices, knee taps, and gentle dancing.", ["Voices", "Hands", "Clear floor space"], ["Choose a clear place where everyone can sit or stand comfortably.", "Pick a quiet sound for each person: humming, knee taps, or gentle sways.", "Make a short family rhythm together and pause between turns.", "Finish with a quiet wave and put any materials away."], "Keep sounds at a comfortable volume and use only bodies and voices; stay clear of furniture."],
+  ]),
+  ...makeActivities("imagination", [
+    ["pretend-post-office", "Pretend Post Office", "📬", "15 min", "Deliver friendly pretend letters to stuffed animals around the room.", ["Large paper sheets", "Chunky crayons", "Stuffed animals", "Small tote bag"], ["Draw a few big pretend letters together using chunky crayons.", "Choose one stuffed animal to be the post office helper.", "Put the letters in a small tote and walk together to deliver them.", "Take turns being the mail carrier and the friendly recipient."], "Keep paper large and the path clear; supervise crayons and do not use small stamps, pins, or envelopes."],
+    ["stuffed-animal-clinic", "Stuffed Animal Check-Up", "🧸", "15 min", "Pretend to help a stuffed animal feel better with kind words and gentle care.", ["One or two stuffed animals", "Clean washcloth", "Toy play set (optional)"], ["Choose a stuffed animal and ask how it might be feeling.", "Use kind words and gently tuck it onto a clear floor spot or bed.", "Pretend to listen or offer a clean washcloth as a cozy blanket.", "Let your child be the helper and give the animal a cheerful send-off."], "Use clean, age-appropriate toys and never give pretend medicine or real medication to children."],
+    ["cardboard-rocket-trip", "Cardboard Rocket Trip", "🚀", "15 min", "Imagine flying to a friendly pretend planet using a big cardboard picture rocket.", ["Large sheet of cardboard or paper", "Chunky crayons", "Clear floor space"], ["A grown-up places a large flat piece of cardboard or paper on the floor.", "Draw a pretend rocket and let your child choose its colors.", "Sit nearby and count down from three together.", "Imagine a friendly planet and share what you might see there."], "Use flat, clean cardboard with no staples or sharp edges; children should not climb into boxes."],
+    ["restaurant-pretend", "Little Pretend Restaurant", "🍽️", "15 min", "Take turns welcoming a stuffed animal to a make-believe restaurant.", ["Stuffed animal", "Toy dishes labeled for your child's age", "Play food (optional)"], ["Choose a stuffed animal to be the first guest.", "Set out a few large, age-appropriate toy dishes.", "Ask what the guest might like and pretend to serve it.", "Switch roles and thank each other for visiting."], "Use toys with no small detachable pieces; keep pretend play food away from mouths."],
+    ["cloud-story-makers", "Cloud Story Makers", "☁️", "10 min", "Look at the sky together and invent a friendly story about a cloud shape.", ["Window view or safe outdoor spot", "Sun hat if outside"], ["A grown-up chooses a comfortable, safe place to look at the sky.", "Look for a cloud shape without staring toward the sun.", "Ask what the shape might remind you of.", "Take turns adding one playful idea to the cloud's story."], "An adult supervises outdoors and protects children from the sun; never look directly at it."],
+    ["family-superhero", "Kindness Superheroes", "🦸", "15 min", "Pretend to be a superhero whose special power is helping someone kindly.", ["Stuffed animal or doll", "Paper cape (optional)"], ["Choose a stuffed animal who could use a little help.", "Ask your child what kind thing the superhero could do.", "Pretend to share a toy, give a friendly greeting, or offer a cozy blanket.", "Take turns being the hero and the friend."], "Keep pretend play gentle; avoid tying capes or fabric around a child's neck."],
+    ["tiny-puppet-story", "Tiny Puppet Story", "🎭", "15 min", "Use a stuffed animal to make up a short story with a beginning and an ending.", ["Large stuffed animal", "Comfortable place to sit"], ["Choose a favorite stuffed animal as the story character.", "Start with a simple idea, such as, 'Bear went on a little walk.'", "Invite your child to add a sound, a word, or a new idea.", "Give the character a gentle goodnight at the end."], "Use a familiar stuffed toy without loose parts and let the child participate at their own pace."],
+    ["under-the-sea-adventure", "Under-the-Sea Adventure", "🐠", "10 min", "Imagine swimming through a pretend ocean while seated safely on the floor.", ["Blue scarf or large blue cloth (optional)", "Clear floor space"], ["Sit together in a clear, comfortable place.", "Pretend to swim with gentle hand motions and imagine colorful fish.", "Ask what kind of friendly sea creature might say hello.", "Wave goodbye to the sea creatures and return to dry land."], "Play on the floor with gentle motions; keep cloth away from faces and necks and supervise closely."],
+    ["pretend-camping", "Living-Room Campout", "🏕️", "20 min", "Set up a cozy pretend campsite and tell a made-up story together.", ["Blanket", "Stuffed animal", "Flashlight operated by a grown-up (optional)"], ["Choose a clear area away from stairs and furniture.", "Lay a blanket flat on the floor to be your pretend campsite.", "Invite a stuffed animal along as the camping friend.", "Make up a gentle story about what you might see on a pretend adventure."], "Do not drape blankets over furniture or children's heads; a grown-up stays with the child and handles the flashlight."],
+    ["toy-train-journey", "Imaginary Train Journey", "🚂", "15 min", "Pretend to take a train ride to a make-believe place using large toy trains.", ["Large age-appropriate toy train or blocks", "Floor space"], ["Use a large toy train or arrange big blocks in a simple line.", "Choose a pretend station and say where the train is going.", "Take turns being the conductor and passenger.", "Arrive and tell one thing you discovered."], "Choose large, age-safe toys without small parts; an adult supervises play."],
+    ["build-a-cozy-cave", "Cozy Reading Cave", "🏠", "15 min", "Make a small cozy spot beside a grown-up and imagine it is a friendly cave.", ["Floor cushion", "Favorite picture book", "Small blanket (optional)"], ["Place a cushion on the floor in a clear room.", "If using a blanket, lay it loosely on the floor rather than over furniture.", "Sit together and choose a favorite book for your pretend cave.", "Imagine a friendly animal visitor before heading back out."], "Keep the space open and supervised; never cover a child's face or make an enclosed blanket fort."],
+    ["animal-adventure-story", "Choose-an-Animal Story", "🦊", "10 min", "Pick a favorite animal and imagine one small adventure it might have.", ["Favorite animal picture book (optional)", "Stuffed animal (optional)"], ["Choose an animal from a book or a stuffed toy.", "Decide together where it might go, such as a garden or a beach.", "Take turns adding what happens next.", "End the story with the animal safely back at home."], "Use age-appropriate books and large stuffed toys; keep the story gentle and child-led."],
+    ["toy-ferry-journey", "Stuffed Animal Ferry", "⛵", "15 min", "Pretend to take stuffed animals on a gentle ferry trip across an imaginary sea.", ["Large stuffed animals", "Flat blanket to represent water"], ["Lay a blanket flat on the floor as pretend water.", "Invite one or two stuffed animals to be passengers.", "Pretend to sail slowly across the blanket to a friendly island.", "Help every passenger step off safely at the pretend dock."], "Keep the blanket flat and nonslip; never use real water or let children climb into a container."],
+    ["dress-up-story", "Dress-Up Character Story", "🧢", "15 min", "Choose a comfortable pretend character and make up a little story about them.", ["Comfortable, age-appropriate dress-up clothes", "Stuffed toy (optional)"], ["Let your child choose a comfortable hat or clothing item.", "Ask who the character might be and what they like to do.", "Take turns adding one idea to a friendly story.", "Put the dress-up items away together."], "Use well-fitting clothes without cords, long scarves, or loose pieces; never cover faces."],
+    ["pretend-picnic", "Stuffed Animal Picnic", "🧺", "15 min", "Set up a pretend picnic for stuffed animal friends on the floor.", ["Stuffed animals", "Toy dishes labeled for your child's age", "Blanket"], ["Lay a blanket flat on the floor in a clear space.", "Invite stuffed animal friends to sit around it.", "Use large play dishes to pretend to serve a meal.", "Say goodbye to each guest and tidy up together."], "Use age-appropriate toys only and keep small play pieces away from mouths."],
+    ["make-believe-market", "Make-Believe Market", "🛍️", "15 min", "Pretend to shop at a friendly market using large toy foods or picture cards.", ["Large play foods or large picture cards", "Lightweight basket"], ["Place a few large toy foods or cards on a low, stable surface.", "Choose a friendly pretend market name together.", "Take turns choosing an item and placing it in the light basket.", "Pretend to say thank you and close the market."], "Choose large, age-safe toys or cards; do not use real small foods as play objects."],
+    ["friendly-dragon-rescue", "Rescue the Stuffed Dragon", "🐉", "15 min", "Imagine helping a friendly toy dragon find its way back to its cozy home.", ["Large stuffed animal", "A clear floor space", "Pillow"], ["Choose a large stuffed animal to be the friendly dragon.", "Place a pillow on the floor nearby as its cozy home.", "Take turns suggesting kind, easy ways to help the dragon get home.", "Walk the toy gently to its pillow and say goodnight."], "Keep the route low and clear; no climbing, running, or hiding toys near stairs."],
+    ["magic-color-shop", "Magic Color Shop", "🌈", "15 min", "Pretend to run a shop that sells colors, feelings, or imaginary things.", ["Chunky crayons", "Paper", "A few large familiar objects"], ["Draw a pretend shop sign together with chunky crayons.", "Choose one color or familiar object to 'sell' at the shop.", "Take turns being the shopkeeper and visitor.", "Close the shop with a friendly goodbye."], "Supervise drawing materials; use large, safe objects and keep crayons away from mouths."],
+    ["make-up-a-monster", "Make a Friendly Monster", "👾", "15 min", "Invent a silly, friendly monster using words, sounds, and a drawing.", ["Paper", "Chunky crayons"], ["Draw a few big shapes together to make a pretend monster.", "Choose a friendly name and a silly sound for it.", "Decide what kind thing the monster likes to do.", "Add a smile and say goodnight to the friendly monster."], "Use chunky crayons and keep the story friendly and comfortable for your child."],
+    ["pretend-bus-ride", "Family Bus Adventure", "🚌", "15 min", "Pretend to take a bus trip while sitting safely in a row of floor cushions.", ["Two or three cushions", "Stuffed animal (optional)"], ["Place cushions on the floor with a clear path between them.", "Sit together to pretend they are bus seats.", "Choose a friendly place to visit and make a quiet bus sound.", "Arrive, wave hello, and let your child pick the next stop."], "Keep cushions on the floor and supervise; do not arrange them on furniture or pretend to drive a real vehicle."],
+  ]),
+  ...makeActivities("nature", [
+    ["backyard-bird-watch", "Backyard Bird Watch", "🐦", "10 min", "Look for birds from a safe place and notice their colors and movements.", ["Window view or safe outdoor seating", "Picture book about local birds (optional)"], ["A grown-up chooses a safe spot at a window or outside.", "Quietly look for birds without approaching nests.", "Point out colors or gentle movements you notice.", "Look together in a picture book for a bird that looks similar."], "An adult supervises outdoors, stays away from wildlife and nests, and never feeds birds by hand."],
+    ["water-the-plants", "Help Water a Plant", "🪴", "10 min", "Help a grown-up give one familiar household plant a little water.", ["A familiar non-toxic plant", "Small child-size cup of water", "Tray or sink"], ["A grown-up chooses a known, non-toxic plant.", "Put a small amount of water in a child-size cup.", "With a grown-up helping, pour slowly onto the soil.", "Wipe up any drips together and put the cup away."], "Only a grown-up identifies the plant and supervises water; do not eat leaves or allow standing water."],
+    ["find-a-fallen-leaf", "Find a Fallen Leaf", "🍂", "10 min", "Look for one large fallen leaf and notice its color, shape, and lines.", ["Safe outdoor path", "A grown-up"], ["Choose a familiar safe path and hold hands with a grown-up.", "Look for one large leaf that has already fallen to the ground.", "Notice its color and shape before a grown-up checks whether it is safe to touch.", "Leave it where it is or take a supervised look at home."], "An adult checks for safe, clean leaves. Do not taste unknown plants, touch mushrooms, or approach roads."],
+    ["puddle-cloud-watch", "Cloud and Puddle Watch", "🌧️", "10 min", "Look for clouds or rain from a dry, safe spot and describe the weather.", ["Window view or covered outdoor spot", "Weather-appropriate clothes"], ["Find a safe window or dry covered spot with a grown-up.", "Notice whether the sky is sunny, cloudy, or rainy.", "If puddles are present, look from a safe path without stepping into traffic.", "Name what clothes might feel cozy for that kind of day."], "Stay under adult supervision and away from roads, storm drains, thunder, and lightning."],
+    ["garden-color-hunt", "Garden Color Hunt", "🌷", "10 min", "Spot different colors in a garden without picking or tasting anything.", ["Safe garden or yard", "A grown-up"], ["Choose a familiar garden or yard and hold hands with a grown-up.", "Look for one color in a flower, leaf, or garden object.", "Point and name the color without picking anything.", "Choose a new color to search for together."], "An adult checks the area for safe plants and insects; do not pick or taste unknown plants."],
+    ["nature-sound-listen", "Listen to Outdoor Sounds", "👂", "10 min", "Pause together and listen for gentle sounds like birds, wind, or rustling leaves.", ["Safe outdoor seating or open window", "A grown-up"], ["Find a comfortable, supervised spot away from traffic.", "Pause and listen quietly for one outdoor sound.", "Point toward it and take turns guessing what made it.", "Go inside whenever your child is ready."], "A grown-up stays close and chooses a safe place; avoid loud or hazardous outdoor areas."],
+    ["look-for-shapes-outside", "Outdoor Shape Spotting", "🔎", "10 min", "Point out simple shapes on a safe walk, like round stones or square signs.", ["Familiar safe walking route", "Grown-up hand to hold"], ["Choose a familiar, level route and hold hands.", "Look for a large circle, rectangle, or other simple shape.", "Point and name the shape without picking up objects.", "Choose another shape to find before heading home."], "An adult chooses a route away from traffic; point only and don't touch signs, plants, or unknown objects."],
+    ["pinecone-look", "Pinecone Nature Look", "🌰", "10 min", "Observe a large pinecone from a safe distance and describe its pattern.", ["A large pinecone seen with a grown-up", "Picture book (optional)"], ["A grown-up checks a familiar outdoor area for a safe pinecone.", "Look at its shape and overlapping pattern together.", "Point to the pattern rather than putting the pinecone in your mouth.", "Draw a large pretend pinecone pattern at home if you like."], "A grown-up checks that natural objects are clean and safe; avoid small cones, sap, unknown plants, and tasting."],
+    ["shadow-nature-watch", "Watch a Tree Shadow", "🌳", "10 min", "Notice a tree's shadow and how its shape looks on the ground.", ["Safe, shaded outdoor spot", "Sun hat"], ["An adult chooses a shaded place well away from roads.", "Look at the tree's shadow from a comfortable distance.", "Notice if it looks long, short, or leafy.", "Wave hello to the tree and head inside when ready."], "Use sun protection, stay on a safe path, and never look directly at the sun or climb trees."],
+    ["grow-a-bean-watch", "Watch a Bean Sprout", "🌱", "10 min", "With a grown-up, place a bean in a clear container and watch for changes over time.", ["Large clear jar", "Paper towel", "Large dry bean kept by grown-up", "Water"], ["A grown-up moistens a paper towel and places it inside a clear jar.", "The grown-up places a large bean between the towel and the jar wall.", "Set the jar where a grown-up can supervise and check it together each day.", "Notice any change and draw a simple picture of what you see."], "A grown-up handles and securely stores the bean, keeps it out of reach, and disposes of it safely; never eat a raw bean."],
+    ["spot-the-bug", "Look for Bugs from Afar", "🐞", "10 min", "Notice a small insect from a safe distance without touching or disturbing it.", ["Familiar outdoor area", "A grown-up"], ["Choose a safe place with a grown-up.", "Look at the ground or plants from a comfortable distance.", "If you spot an insect, quietly watch how it moves.", "Let it carry on undisturbed and head inside when ready."], "Do not touch, capture, or feed insects; an adult watches for stings, allergies, and unsafe plants."],
+    ["nature-walk-stop-and-see", "Tiny Nature Walk", "🚶", "15 min", "Take a short, hand-held walk and pause to notice one safe outdoor detail.", ["Weather-appropriate clothes", "Safe familiar path", "Grown-up hand to hold"], ["Choose a short, familiar path away from traffic and water.", "Hold hands and walk slowly with a grown-up.", "Pause at a safe spot to notice one thing, like a leaf or cloud.", "Turn back together when your child is ready."], "An adult holds the child's hand and supervises every moment; stay away from roads, water, wildlife, and unknown plants."],
+    ["falling-leaf-colors", "Leaf Color Lookout", "🍁", "10 min", "Look at the colors of large fallen leaves from a safe path.", ["Safe park or yard", "Grown-up hand to hold"], ["Choose a familiar outdoor area with a grown-up.", "Look for large fallen leaves from a safe path.", "Name the colors you see without collecting unknown plants.", "Share which color is your favorite."], "An adult checks plant safety and watches for traffic, insects, and slippery ground."],
+    ["listen-for-the-wind", "Where Is the Wind?", "💨", "5 min", "Notice a gentle breeze on your cheek or watch leaves sway from a safe spot.", ["Safe outdoor seating", "Weather-appropriate clothes"], ["Stand or sit with a grown-up in a safe sheltered spot.", "Notice a gentle breeze or watch leaves move.", "Point to the direction the leaves seem to sway.", "Go inside if the wind feels too strong or uncomfortable."], "A grown-up checks the weather and supervises closely; go indoors during strong winds or storms."],
+    ["garden-visitor-watch", "Garden Visitor Watch", "🦋", "10 min", "Look for butterflies or other garden visitors without getting close to them.", ["Safe garden or window view", "Grown-up supervision"], ["Choose a safe, comfortable spot with a grown-up.", "Look for a butterfly or other visitor from a distance.", "Watch quietly without chasing or trying to catch it.", "Wave goodbye when it flies away."], "Do not touch wildlife or unknown plants; an adult stays close and checks for allergies or stinging insects."],
+    ["cloud-shape-pictures", "Cloud Shape Pictures", "☁️", "10 min", "Find a cloud and imagine a friendly shape from a safe place.", ["Window or shaded outdoor spot", "A grown-up"], ["Sit or stand with a grown-up in a safe spot.", "Look at clouds without looking near the sun.", "Say what one cloud shape reminds you of.", "Take turns adding a kind detail to your imaginary picture."], "An adult supervises and ensures children never look directly at the sun."],
+    ["seed-packet-story", "Seed Packet Picture Talk", "🌻", "10 min", "Look at a seed packet picture and imagine what the grown-up-planted flower might look like.", ["Seed packet held by a grown-up", "Picture book (optional)"], ["A grown-up holds the seed packet and shows its large picture.", "Talk together about the flower's color or shape.", "Imagine where a flower might grow in a garden.", "Draw a pretend flower or look for a similar picture in a book."], "A grown-up keeps seeds and packets out of reach; never let children taste seeds or soil."],
+    ["rainy-window-watch", "Rainy Window Watch", "🌧️", "5 min", "Watch rain from safely indoors and listen to its gentle sound.", ["A closed window with a grown-up nearby"], ["Sit together at a comfortable distance from a closed window.", "Look for raindrops running down the glass.", "Listen quietly and describe whether the rain sounds soft or loud.", "Choose a cozy indoor activity for afterward."], "An adult supervises and keeps children away from open windows, balconies, and storms."],
+    ["nature-picture-match", "Match Nature Pictures", "📗", "10 min", "Compare pictures of familiar nature items with what you can see nearby.", ["Nature picture book", "Safe window view or yard"], ["Look through a picture book about familiar plants or animals.", "Find a picture that looks similar to something outside or from a window.", "Point out one matching color or shape.", "Close the book and share your favorite picture."], "Use a sturdy age-appropriate book; observe wildlife and plants from a safe distance."],
+    ["water-the-garden", "Water a Garden Spot", "🚿", "10 min", "Help a grown-up gently water a known garden plant using a small amount of water.", ["Known non-toxic garden plant", "Small watering cup", "Grown-up supervision"], ["An adult chooses a known, non-toxic plant in a safe area.", "Fill a small cup with just a little water together.", "With an adult's hand nearby, pour slowly onto the soil.", "Return inside together and wash hands."], "An adult identifies plants, supervises water and outdoor safety, and prevents children from tasting soil or plants."],
+  ]),
+  ...makeActivities("quiet", [
+    ["favorite-book-cuddle", "Favorite Book Pause", "📚", "10 min", "Settle somewhere cozy and look through one favorite picture book together.", ["Favorite sturdy picture book", "Comfortable floor cushion"], ["Choose a comfortable place to sit together.", "Pick a familiar picture book and look at the cover.", "Read or talk about one page at a time, following your child's interest.", "Close the book when your child is ready and enjoy a quiet moment."], "Keep the reading spot clear and supervised; participation and sitting still are not required."],
+    ["stuffed-animal-bedtime", "Tuck In a Stuffed Friend", "🧸", "10 min", "Make a cozy resting place for a stuffed friend and say a gentle goodnight.", ["Large stuffed animal", "Small blanket"], ["Choose a familiar stuffed animal and a clear spot on the floor.", "Lay the blanket flat beside the toy.", "Pretend to say goodnight with a wave or a soft song.", "Put the blanket away safely when finished."], "An adult supervises and keeps blankets away from children's faces and necks."],
+    ["listen-to-soft-music", "Quiet Music Moment", "🎶", "5 min", "Listen to a short gentle tune together and sit, sway, or rest.", ["Short gentle song", "Music player operated by a grown-up"], ["Find a comfortable place where your child can sit or move freely.", "A grown-up plays one short song at a comfortable volume.", "Listen quietly, sway gently, or move to another calm activity.", "Turn off the music whenever your child is ready."], "A grown-up selects the music and controls the volume; no headphones, and stop if a sound bothers your child."],
+    ["look-at-family-photos", "Look at Happy Memories", "📷", "10 min", "Choose a few familiar family photos and chat together about the people in them.", ["A small photo album or a grown-up's phone held by the grown-up"], ["Choose a few familiar, child-appropriate photos together.", "A grown-up holds the phone or album while you look at one picture.", "Name familiar people and describe a happy detail.", "Put the photos away when your child is ready."], "A grown-up handles the device and supervises; do not share, upload, or post photos during the activity."],
+    ["cozy-window-watch", "Quiet Window Watching", "🪟", "5 min", "Sit with a grown-up and quietly watch leaves, clouds, or gentle rain through a closed window.", ["Closed window", "Comfortable seating"], ["Choose a comfortable place away from an open window.", "Sit beside your grown-up and notice something moving outside.", "Point or name what you see, or simply watch quietly.", "Go to a different cozy spot when your child is ready."], "Keep windows closed and supervise closely; children should not climb on furniture or window ledges."],
+    ["soft-toy-story-time", "One-Page Story Break", "📖", "5 min", "Share a single favorite page from a sturdy picture book at a relaxed pace.", ["Sturdy picture book", "Comfortable seat"], ["Sit together somewhere calm and comfortable.", "Choose one favorite page in a familiar book.", "Name a picture or let your child point to something they notice.", "Close the book or continue only if your child wants."], "Use a sturdy book and let your child move or stop whenever they need."],
+    ["slow-breath-with-pinwheel", "Watch the Pinwheel Turn", "🎐", "5 min", "A grown-up gently blows a pinwheel while your child watches its colors turn.", ["Large age-appropriate pinwheel with secure parts", "A grown-up"], ["A grown-up checks the pinwheel for loose parts and holds it.", "Sit together in a comfortable place.", "Watch the grown-up gently blow and notice the colors turning.", "Put the pinwheel away when your child is ready."], "A grown-up holds and handles the pinwheel, keeps it away from faces, and does not ask children to breathe in or out forcefully."],
+    ["coloring-quiet-corner", "Cozy Coloring Break", "🖍️", "10 min", "Make a few gentle crayon marks in a calm, comfortable spot.", ["Large paper", "Chunky crayons", "Comfortable seat"], ["Set paper and chunky crayons on a stable table.", "Choose a favorite color together.", "Draw freely for as long as your child enjoys it.", "Put the crayons away and take a look at the picture."], "Use age-appropriate chunky crayons and supervise; avoid coloring on skin or furniture."],
+    ["gentle-hand-song", "Gentle Hand Song", "👐", "5 min", "Move fingers slowly to a quiet made-up song while sitting comfortably together.", ["Just your hands and voices"], ["Sit together in a comfortable position.", "Hum a soft tune or make up a quiet song.", "Slowly open and close your hands to the beat.", "Let your child watch, join in, or rest."], "Keep movements easy and voluntary; do not hold or move the child's hands without their agreement."],
+    ["cozy-pillow-rest", "Pillow Rest Break", "☁️", "5 min", "Take a short quiet pause sitting on a pillow and notice the room around you.", ["Firm floor pillow", "Calm, clear space"], ["Place a firm pillow on the floor away from stairs and walkways.", "Sit nearby with your child and take a comfortable pause.", "Notice a familiar quiet sound or a color in the room.", "Get up or change activities whenever your child is ready."], "Keep children awake and supervised; this is a brief play pause, not an unsupervised sleep space."],
+    ["gentle-stretch-pause", "Easy Stretch Pause", "🌱", "5 min", "Try one or two comfortable stretches with no pressure to hold a pose.", ["Clear floor space"], ["Choose a comfortable place to sit or stand.", "Reach hands up gently only as far as feels good.", "Lower arms and rest for a moment.", "Ask if your child wants to repeat or finish."], "Keep every movement gentle and child-led; stop immediately if anything feels uncomfortable."],
+    ["quiet-picture-puzzle", "Big-Piece Puzzle Pause", "🧩", "10 min", "Work quietly together on a simple puzzle with large age-appropriate pieces.", ["Simple puzzle labeled for ages 2+", "Flat floor or table"], ["Choose a puzzle with pieces large enough for your child's age.", "Look at the picture together and choose one piece.", "Try turning it gently until it fits without forcing it.", "Put pieces away together when your child is done."], "Supervise closely and use only puzzles with large pieces appropriate for young children."],
+    ["watch-the-fish", "Watch Fish from the Glass", "🐠", "5 min", "Watch fish quietly from outside a properly secured aquarium with a grown-up.", ["Secure aquarium (if available)", "Grown-up supervision"], ["Stand with a grown-up at a safe distance from the tank.", "Quietly watch fish swim without tapping on the glass.", "Name a color or movement you notice.", "Walk away together whenever your child is ready."], "An adult supervises closely and makes sure the aquarium is secure; never open the tank or feed fish without permission."],
+    ["soft-scarf-hold", "Quiet Scarf Colors", "🧣", "5 min", "Look at a short, lightweight scarf together and name its colors while it rests in a grown-up's hands.", ["Short, lightweight scarf held by a grown-up"], ["A grown-up checks the scarf and holds it out where your child can see.", "Name a color or pattern together.", "Let the fabric move gently in the air if your child likes.", "A grown-up folds it up and puts it away."], "An adult holds the scarf and keeps fabric away from children's faces, necks, and mouths."],
+    ["look-at-a-book-of-art", "Quiet Picture Looking", "🖼️", "5 min", "Look closely at one illustration and notice a small detail together.", ["Age-appropriate picture book", "Comfortable seat"], ["Choose one colorful page in a sturdy picture book.", "Sit comfortably and look at the illustration together.", "Point out one shape or color, or let your child point.", "Turn the page or finish when your child is ready."], "Use an age-appropriate book and follow the child's interest without expecting quiet sitting."],
+    ["quiet-sticker-picture", "Peaceful Sticker Picture", "⭐", "10 min", "Place a few large stickers on paper at a relaxed pace and admire your picture.", ["Large child-safe stickers", "Paper"], ["Choose a comfortable place and set out paper.", "Pick a few large stickers designed for young children.", "Place them on the paper together or watch your child arrange them.", "Put the stickers away and admire the picture."], "Use only large age-appropriate stickers and supervise so they stay away from mouths."],
+    ["soft-toy-sort", "Put Stuffed Friends to Bed", "🧸", "10 min", "Arrange a few favorite stuffed animals for a quiet rest and say goodnight.", ["Two or three large stuffed animals", "Clear floor space"], ["Choose a few clean, age-appropriate stuffed animals.", "Find a clear spot on the floor where they can sit safely.", "Arrange them together and choose a quiet goodnight greeting.", "Put them back in their usual place when the game is finished."], "Use clean stuffed toys without loose parts; keep walkways and exits clear."],
+    ["quiet-shape-search", "Find a Cozy Shape", "🔵", "5 min", "Relax together while pointing out one familiar shape in a picture book or room.", ["Picture book or familiar room"], ["Sit together in a comfortable, safe spot.", "Choose a simple shape such as a circle.", "Point to a safe example in a book or across the room.", "Finish or choose another shape as your child likes."], "Let your child point rather than handle unfamiliar or unsafe objects; no need to sit still."],
+    ["soft-toy-listen", "Listen to a Cozy Story", "🦉", "10 min", "Read or tell a short, gentle story while a stuffed friend listens nearby.", ["Short, familiar picture book", "Large stuffed animal"], ["Choose a comfortable spot and invite a stuffed animal to listen.", "Read a short story or tell a familiar gentle tale.", "Pause whenever your child wants to look at a picture or move.", "Say goodbye to the story when your child is ready."], "Choose age-appropriate, reassuring stories and allow movement or a break at any time."],
+    ["goodnight-room-check", "Goodnight to the Room", "🌙", "5 min", "Say a gentle goodnight to a few familiar objects as part of a calm transition.", ["Comfortable familiar room"], ["Sit together in a familiar, comfortable room.", "Choose a few large objects that are easy to see.", "Wave goodnight to each one using a calm voice.", "Move on to the family's usual next routine together."], "A grown-up stays with the child and follows the family's regular bedtime and safety routines."],
   ])
 ];
 
 activities.push(...additionalActivities);
+
+const emojiGroups = [
+  { id: "faces", name: "Faces", emoji: "😀 😃 😄 😁 😆 😅 😂 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😋 😛 😜 🤪 😎 🤓 🧐 🤗 🤭 🤫 🤔 🫡 🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 😮‍💨 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🥵 🥶 🥳 🥺 😭 😢 😤 😠 😡 🤯 😳 🫣 🫢 🤭 🤠 🥸 👻 💩 👽 🤖 🎃" },
+  { id: "people", name: "People", emoji: "👶 🧒 👧 👦 👩 👨 🧑 👵 👴 🧓 👩‍👧 👨‍👧 👩‍👦 👨‍👦 👩‍👩‍👧 👨‍👩‍👧 👩‍👩‍👦 👨‍👨‍👧 👋 🤚 🖐️ ✋ 🖖 👌 🤏 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 👐 🤲 🙏 💪 🦾 🫶 👀 👁️ 👄 👅 🧠 🦷 🦴 👂 👃" },
+  { id: "animals", name: "Animals", emoji: "🐵 🐒 🦍 🦧 🐶 🐕 🦮 🐕‍🦺 🐩 🐺 🦊 🦝 🐱 🐈 🐈‍⬛ 🦁 🐯 🐅 🐆 🐴 🫎 🫏 🐎 🦄 🦓 🦌 🦬 🐮 🐂 🐃 🐄 🐷 🐖 🐗 🐽 🐏 🐑 🐐 🐪 🐫 🦙 🦒 🐘 🦣 🦏 🦛 🐭 🐁 🐀 🐹 🐰 🐇 🐿️ 🦫 🦔 🦇 🐻 🐻‍❄️ 🐨 🐼 🦥 🦦 🦨 🦘 🦡 🐾 🦃 🐔 🐓 🐣 🐤 🐥 🐦 🐧 🕊️ 🦅 🦆 🦢 🦉 🦩 🦚 🦜 🪽 🐸 🐊 🐢 🦎 🐍 🐲 🐉 🦕 🦖 🐳 🐋 🐬 🦭 🐟 🐠 🐡 🦈 🐙 🐚 🪸 🦀 🦞 🦐 🦑 🪼 🐌 🦋 🐛 🐜 🐝 🪲 🐞 🦗 🪳 🕷️ 🕸️ 🦂 🦟 🪰 🪱" },
+  { id: "nature", name: "Nature", emoji: "🌵 🎄 🌲 🌳 🌴 🪵 🌱 🌿 ☘️ 🍀 🎍 🪴 🎋 🍃 🍂 🍁 🪺 🪹 🍄 🪷 🌾 💐 🌷 🌹 🥀 🪻 🌺 🌸 🌼 🌻 🌞 🌝 🌛 🌜 🌚 🌕 🌖 🌗 🌘 🌑 🌒 🌓 🌔 🌙 🌎 🌍 🌏 🪐 💫 ⭐ 🌟 ✨ ⚡ ☄️ 💥 🔥 🌈 ☀️ 🌤️ ⛅ 🌥️ ☁️ 🌦️ 🌧️ ⛈️ 🌩️ 🌨️ ❄️ ☃️ ⛄ 🌬️ 💨 🌪️ 🌫️ 🌊 💧 💦 ☔ ☂️ 🌂 🌡️ 🌀" },
+  { id: "food", name: "Food", emoji: "🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🫒 🥑 🍆 🥔 🥕 🌽 🌶️ 🫑 🥒 🥬 🥦 🧄 🧅 🍄 🥜 🌰 🫘 🍞 🥐 🥖 🫓 🥨 🥯 🥞 🧇 🧀 🍖 🍗 🥩 🥓 🍔 🍟 🍕 🌭 🥪 🌮 🌯 🫔 🥙 🧆 🥚 🍳 🥘 🍲 🫕 🥣 🥗 🍿 🧈 🧂 🥫 🍱 🍘 🍙 🍚 🍛 🍜 🍝 🍠 🍢 🍣 🍤 🍥 🥮 🍡 🥟 🥠 🥡 🦪 🍦 🍧 🍨 🍩 🍪 🎂 🍰 🧁 🥧 🍫 🍬 🍭 🍮 🍯 🍼 🥛 ☕ 🫖 🍵 🧃 🥤 🧋 🧉 🍶 🍺 🍻 🥂 🍷 🥃 🧊" },
+  { id: "activities", name: "Activities", emoji: "⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🥏 🎱 🪀 🏓 🏸 🏒 🏑 🥍 🏏 🪃 🥅 ⛳ 🪁 🏹 🎣 🤿 🥊 🥋 🎽 🛹 🛼 🛷 ⛸️ 🥌 🎿 ⛷️ 🏂 🪂 🏋️ 🤸 🤼 🤽 🤾 🧘 🛀 🛌 🏃 🚶 🕺 💃 🕴️ 👯 🧖 🎪 🎨 🖌️ 🖍️ 🧵 🪡 🧶 🪢 🎭 🩰 🎤 🎧 🎼 🎹 🥁 🪘 🪇 🎷 🎺 🪗 🎸 🪕 🎻 🪈 🎲 ♟️ 🎯 🎳 🎮 🕹️ 🎰 🧩 🧸 🪅 🪩 🎟️ 🎫 🎉 🎊 🎈 🎀 🪄 🎁 🏆 🥇 🥈 🥉 🏅 🏵️ 🎖️" },
+  { id: "travel", name: "Travel", emoji: "🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🛻 🚚 🚛 🚜 🛵 🏍️ 🛺 🚲 🛴 🛹 🛼 🚏 🛣️ 🛤️ ⛽ 🛞 🚨 🚥 🚦 🚧 ⚓ 🛟 ⛵ 🛶 🚤 🛳️ ⛴️ 🚢 ✈️ 🛩️ 🛫 🛬 🪂 💺 🚁 🚟 🚠 🚡 🛰️ 🚀 🛸 🏠 🏡 🏘️ 🏚️ 🏢 🏬 🏫 🏥 🏦 🏛️ 🏟️ 🏰 🏯 🗼 🗽 ⛪ 🕌 🛕 🕍 ⛩️ 🕋 🌋 🗻 🏕️ 🏖️ 🏜️ 🏝️ 🏞️ 🌅 🌄 🌠 🎇 🎆 🌇 🌆 🏙️ 🌃 🌉 🌌" },
+  { id: "objects", name: "Objects", emoji: "⌚ 📱 📲 💻 ⌨️ 🖥️ 🖨️ 🖱️ 🖲️ 🕹️ 💽 💾 💿 📀 📼 📷 📸 📹 🎥 📽️ 🎞️ 📞 ☎️ 📟 📠 📺 📻 🎙️ 🎚️ 🎛️ 🧭 ⏱️ ⏲️ ⏰ 🕰️ ⌛ ⏳ 📡 🔋 🪫 🔌 💡 🔦 🕯️ 🪔 🧯 🛢️ 💸 💵 💴 💶 💷 🪙 💰 💳 💎 ⚖️ 🪜 🧰 🪛 🔧 🔨 ⚒️ 🛠️ ⛏️ 🪚 🔩 ⚙️ 🪝 🧲 🪜 🧪 🧫 🧬 🔬 🔭 📡 💊 🩹 🩺 🩻 🩼 🚪 🪞 🪟 🛏️ 🛋️ 🪑 🚽 🪠 🚿 🛁 🪤 🪒 🧴 🧷 🧹 🧺 🧻 🪣 🧼 🫧 🪥 🧽 🧯 🛒 🚬 🪦 🪧" },
+  { id: "symbols", name: "Symbols", emoji: "❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 🩷 🩵 🩶 💔 ❤️‍🔥 ❤️‍🩹 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ☮️ ✝️ ☪️ 🕉️ ☸️ ✡️ 🔯 🕎 ☯️ ☦️ 🛐 ⛎ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ 🆔 ⚛️ 🪯 ☢️ ☣️ 📴 📳 🈶 🉐 🈹 🈚 🈲 🅰️ 🅱️ 🆎 🅾️ 🆑 🆘 ❌ ⭕ 🛑 ⛔ 📛 🚫 💯 💢 ♨️ 🚷 🚯 🚳 🚱 🔞 📵 🚭 ❗ ❕ ❓ ❔ ‼️ ⁉️ 🔅 🔆 🔱 ⚜️ 🔰 ♻️ ✅ ☑️ ✔️ ❎ 🌐 💠 🔘 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪ 🟤 🔺 🔻 🔸 🔹 🔶 🔷 🔳 🔲 ⭐ 🌟 ✨ 🎵 🎶 🔔 🔕" },
+  { id: "in-app", name: "In this app", emoji: [...new Set([...categories.map(category => category.emoji), ...activities.map(activity => activity.emoji)])].join(" ") }
+];
+
+const avatarOptions = "🌟 😊 🥰 😎 🤩 🐶 🐱 🦊 🐻 🐼 🐨 🐸 🦄 🦋 🐝 🐢 🐬 🐙 🦖 🐰 🦁 🐧 🦒 🐳 🌈 🎨 🧸".split(" ");
+let selectedAvatar = "🌟";
+let selectedEmoji = "🌟";
+let selectedEmojiGroup = "all";
+let emojiSearchQuery = "";
+
+function getAvailableEmojis() {
+  return [...new Set(emojiGroups.flatMap(group => group.emoji.split(" ")))];
+}
+
+function updateAvatarDisplay() {
+  document.getElementById("home-avatar").textContent = selectedAvatar;
+  document.getElementById("current-avatar").textContent = selectedAvatar;
+  document.querySelectorAll(".avatar-option").forEach(button => {
+    const isSelected = button.dataset.emoji === selectedAvatar;
+    button.classList.toggle("selected", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
+  });
+}
+
+function saveAvatar(emoji) {
+  selectedAvatar = emoji;
+  updateAvatarDisplay();
+  try {
+    localStorage.setItem("littleDayMakersAvatar", emoji);
+    document.getElementById("settings-status").textContent = "Avatar saved on this device.";
+  } catch (error) {
+    document.getElementById("settings-status").textContent = "Avatar changed for now, but couldn't be saved on this device.";
+    console.error("Could not save the selected avatar.", error);
+  }
+}
+
+function renderAvatarOptions() {
+  document.getElementById("avatar-grid").innerHTML = avatarOptions.map(emoji =>
+    `<button class="avatar-option" type="button" data-emoji="${emoji}" aria-label="Choose ${emoji} as your avatar" aria-pressed="false">${emoji}</button>`
+  ).join("");
+  updateAvatarDisplay();
+}
+
+function renderEmojiFilters() {
+  const groups = [{ id: "all", name: "All" }, ...emojiGroups.map(group => ({ id: group.id, name: group.name }))];
+  document.getElementById("emoji-filters").innerHTML = groups.map(group =>
+    `<button class="emoji-filter ${selectedEmojiGroup === group.id ? "active" : ""}" type="button" data-emoji-group="${group.id}" aria-pressed="${selectedEmojiGroup === group.id}">${group.name}</button>`
+  ).join("");
+}
+
+function renderEmojiGrid() {
+  const query = emojiSearchQuery.trim().toLocaleLowerCase();
+  const groups = emojiGroups.map(group => ({ ...group, emojis: group.emoji.split(" ") }));
+  let matches = groups
+    .filter(group => selectedEmojiGroup === "all" || group.id === selectedEmojiGroup)
+    .flatMap(group => group.emojis.map(emoji => ({ emoji, group: group.name })));
+  matches = [...new Map(matches.map(item => [item.emoji, item])).values()];
+  if (query) {
+    matches = matches.filter(({ emoji, group }) => {
+      const activityNames = activities.filter(activity => activity.emoji === emoji).map(activity => activity.title);
+      const categoryNames = categories.filter(category => category.emoji === emoji).map(category => category.name);
+      return `${emoji} ${group} ${activityNames.join(" ")} ${categoryNames.join(" ")}`.toLocaleLowerCase().includes(query);
+    });
+  }
+  document.getElementById("emoji-count").textContent = `${matches.length} ${matches.length === 1 ? "emoji" : "emojis"}`;
+  document.getElementById("emoji-grid").innerHTML = matches.map(({ emoji, group }) =>
+    `<button class="emoji-option ${selectedEmoji === emoji ? "selected" : ""}" type="button" data-emoji="${emoji}" aria-label="Preview ${emoji}" aria-pressed="${selectedEmoji === emoji}" title="${group}">${emoji}</button>`
+  ).join("");
+  document.getElementById("emoji-grid").classList.toggle("empty", matches.length === 0);
+  if (matches.length === 0) document.getElementById("emoji-grid").innerHTML = `<p class="emoji-empty">No emojis found. Try another search.</p>`;
+}
+
+function selectEmoji(emoji) {
+  selectedEmoji = emoji;
+  document.getElementById("emoji-preview").textContent = emoji;
+  document.getElementById("emoji-selection-label").textContent = `${emoji} selected`;
+  document.getElementById("copy-emoji-button").disabled = false;
+  document.getElementById("use-avatar-button").disabled = false;
+  renderEmojiGrid();
+}
+
+function initializeSettings() {
+  try {
+    const savedAvatar = localStorage.getItem("littleDayMakersAvatar");
+    if (savedAvatar && (avatarOptions.includes(savedAvatar) || getAvailableEmojis().includes(savedAvatar))) {
+      selectedAvatar = savedAvatar;
+    }
+  } catch (error) {
+    document.getElementById("settings-status").textContent = "Saved settings aren't available in this browser; you can still choose an avatar for this visit.";
+    console.error("Could not load the saved avatar.", error);
+  }
+  selectedEmoji = selectedAvatar;
+  renderAvatarOptions();
+  renderEmojiFilters();
+  renderEmojiGrid();
+  selectEmoji(selectedEmoji);
+}
 
 const categoryById = Object.fromEntries(categories.map(category => [category.id, category]));
 const wheel = document.getElementById("wheel");
@@ -209,20 +385,23 @@ function drawWheel() {
     context.rotate(mid + Math.PI / 2);
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.font = "30px 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif";
+    context.font = `${categories.length > 6 ? 23 : 30}px 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif`;
     context.fillText(category.emoji, 0, -13);
     context.fillStyle = category.text;
-    context.font = "700 13px 'DM Sans', 'Segoe UI', sans-serif";
+    context.font = categories.length > 6 ? "700 10px 'DM Sans', 'Segoe UI', sans-serif" : "700 13px 'DM Sans', 'Segoe UI', sans-serif";
     const wheelLabels = {
       crafts: ["ARTS", "& CRAFTS"],
       move: ["PHYSICAL", "PLAY"],
       learn: ["LITTLE", "LEARNERS"],
       cook: ["LITTLE", "CHEFS"],
       games: ["GAMES", "TOGETHER"],
-      music: ["MUSIC", "& DANCE"]
+      music: ["MUSIC", "& DANCE"],
+      imagination: ["IMAGI-", "NATION"],
+      nature: ["NATURE", "& OUT-", "DOORS"],
+      quiet: ["QUIET", "TIME"]
     };
     const labelLines = wheelLabels[category.id];
-    labelLines.forEach((line, lineIndex) => context.fillText(line, 0, 9 + lineIndex * 15));
+    labelLines.forEach((line, lineIndex) => context.fillText(line, 0, 9 + lineIndex * (categories.length > 6 ? 12 : 15)));
     context.restore();
   });
   context.beginPath();
@@ -334,6 +513,7 @@ drawWheel();
 renderCategories();
 renderFilters();
 renderActivities();
+initializeSettings();
 
 document.querySelectorAll(".nav-link").forEach(button => button.addEventListener("click", () => {
   if (button.dataset.view === "library") openLibrary();
@@ -369,6 +549,41 @@ document.getElementById("open-result-button").addEventListener("click", () => cu
 document.getElementById("dialog-close").addEventListener("click", () => document.getElementById("activity-dialog").close());
 document.getElementById("activity-dialog").addEventListener("click", event => {
   if (event.target === event.currentTarget) event.currentTarget.close();
+});
+const settingsDialog = document.getElementById("settings-dialog");
+document.getElementById("settings-button").addEventListener("click", () => settingsDialog.showModal());
+document.getElementById("settings-close").addEventListener("click", () => settingsDialog.close());
+settingsDialog.addEventListener("click", event => {
+  if (event.target === settingsDialog) settingsDialog.close();
+});
+document.getElementById("avatar-grid").addEventListener("click", event => {
+  const option = event.target.closest("[data-emoji]");
+  if (option) saveAvatar(option.dataset.emoji);
+});
+document.getElementById("emoji-filters").addEventListener("click", event => {
+  const button = event.target.closest("[data-emoji-group]");
+  if (!button) return;
+  selectedEmojiGroup = button.dataset.emojiGroup;
+  renderEmojiFilters();
+  renderEmojiGrid();
+});
+document.getElementById("emoji-grid").addEventListener("click", event => {
+  const option = event.target.closest("[data-emoji]");
+  if (option) selectEmoji(option.dataset.emoji);
+});
+document.getElementById("emoji-search").addEventListener("input", event => {
+  emojiSearchQuery = event.target.value;
+  renderEmojiGrid();
+});
+document.getElementById("use-avatar-button").addEventListener("click", () => saveAvatar(selectedEmoji));
+document.getElementById("copy-emoji-button").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(selectedEmoji);
+    document.getElementById("settings-status").textContent = `${selectedEmoji} copied to your clipboard.`;
+  } catch (error) {
+    document.getElementById("settings-status").textContent = "Copy isn't available in this browser. You can still use this emoji as your avatar.";
+    console.error("Could not copy the selected emoji.", error);
+  }
 });
 document.addEventListener("keydown", event => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
