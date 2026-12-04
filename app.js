@@ -1590,12 +1590,16 @@ function updateActivityDialogState(activityId) {
   if (favoriteButton) {
     favoriteButton.classList.toggle("active", isFavorite);
     favoriteButton.setAttribute("aria-pressed", String(isFavorite));
-    favoriteButton.innerHTML = `${isFavorite ? "♥" : "♡"} ${isFavorite ? "Favorited" : "Add to favorites"}`;
+    favoriteButton.setAttribute("aria-label", isFavorite ? "Remove from favorites" : "Add to favorites");
+    favoriteButton.title = isFavorite ? "Favorited" : "Add to favorites";
+    favoriteButton.innerHTML = isFavorite ? "&#9829;" : "&#9825;";
   }
   if (doneButton) {
     doneButton.classList.toggle("active", isDone);
     doneButton.setAttribute("aria-pressed", String(isDone));
-    doneButton.innerHTML = `${isDone ? "✓" : "○"} ${isDone ? "Done before" : "Mark as done"}`;
+    doneButton.setAttribute("aria-label", isDone ? "Mark as not done" : "Mark as done");
+    doneButton.title = isDone ? "Done before" : "Mark as done";
+    doneButton.innerHTML = "&#10003;";
   }
 }
 
@@ -2108,18 +2112,48 @@ function spinWheel() {
 }
 
 function showActivity(activityId) {
+  clearInterval(timerInterval); timerInterval = null; timerRemaining = 300;
   const activity = activities.find(item => item.id === activityId);
   if (!activity) return;
   const category = categoryById[activity.category];
   const content = document.getElementById("dialog-content");
-  content.innerHTML = `<div class="dialog-art" style="background:${category.color}" aria-hidden="true">${activity.emoji}</div><span class="category-pill" style="background:${category.color}">${category.emoji} ${category.name}</span><h2 id="dialog-title">${activity.title}</h2><p class="dialog-description">${activity.description}</p><div class="activity-state-controls"><button type="button" class="activity-state-button" data-activity-state="favorite" data-activity-id="${activity.id}" aria-pressed="false"></button><button type="button" class="activity-state-button" data-activity-state="done" data-activity-id="${activity.id}" aria-pressed="false"></button></div><div class="dialog-meta"><span>◷ ${activity.time}</span><span>♡ ${activity.age}</span><span>☀ Grown-up nearby</span></div><h3>What you'll need</h3><ul class="materials-list">${activity.materials.map(item => `<li>${item}</li>`).join("")}</ul><h3>Let's do it together</h3><ol class="steps-list">${activity.steps.map(step => `<li>${step}</li>`).join("")}</ol><div class="grownup-tip"><strong>Grown-up note:</strong> ${activity.tip}</div>`;
+  content.innerHTML = `<div class="dialog-art" style="background:${category.color}" aria-hidden="true">${activity.emoji}</div><div class="dialog-category-row"><span class="category-pill" style="background:${category.color}">${category.emoji} ${category.name}</span><div class="activity-state-controls"><button type="button" class="activity-state-button state-icon-button favorite-icon-button" data-activity-state="favorite" data-activity-id="${activity.id}" aria-pressed="false"></button><button type="button" class="activity-state-button state-icon-button done-icon-button" data-activity-state="done" data-activity-id="${activity.id}" aria-pressed="false"></button></div></div><h2 id="dialog-title">${activity.title}</h2><p class="dialog-description">${activity.description}</p><div class="dialog-meta"><span>◷ ${activity.time}</span><span>♡ ${activity.age}</span><span>☀ Grown-up nearby</span></div><h3>What you'll need</h3><ul class="materials-list">${activity.materials.map(item => `<li>${item}</li>`).join("")}</ul><h3>Let's do it together</h3><ol class="steps-list">${activity.steps.map(step => `<li>${step}</li>`).join("")}</ol><div class="grownup-tip"><strong>Grown-up note:</strong> ${activity.tip}</div><section class="activity-timer" aria-label="Activity timer"><div class="timer-heading"><div><span class="mini-label">READY, SET, PLAY!</span><p>Set a little playtime timer</p></div><strong class="timer-display" id="timer-display" aria-live="polite">05:00</strong></div><div class="timer-presets" aria-label="Timer length"><button type="button" data-timer-minutes="5" class="active">5 min</button><button type="button" data-timer-minutes="10">10 min</button><button type="button" data-timer-minutes="15">15 min</button></div><div class="timer-actions"><button type="button" class="primary-button" id="timer-start">Start timer</button><button type="button" class="activity-state-button" id="timer-reset">Reset</button><button type="button" class="sound-toggle-button timer-chime-toggle" id="timer-chime-toggle" aria-pressed="true" aria-label="Mute activity timer chime" title="Activity timer chime on (click to mute)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/><path class="speaker-waves" d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18.3 6.2a8 8 0 0 1 0 11.6"/><g class="mute-mark" stroke="#dc4c4c" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="5" y1="5" x2="19" y2="19"/></g></svg></button></div><p class="timer-status" id="timer-status" aria-live="polite">A little countdown makes playtime extra fun!</p></section>`;
   updateActivityDialogState(activity.id);
+  renderTimer();
   const dialogTitle = content.querySelector("#dialog-title");
   if (dialogTitle) dialogTitle.tabIndex = -1;
   document.getElementById("activity-dialog").showModal();
   dialogTitle?.focus({ preventScroll: true });
 }
 
+let timerRemaining = 300;
+let timerInterval = null;
+let timerChimeEnabled = localStorage.getItem("littleDayMakersTimerChime") !== "false";
+function renderTimer() {
+  const display = document.getElementById("timer-display");
+  if (!display) return;
+  display.textContent = `${String(Math.floor(timerRemaining / 60)).padStart(2, "0")}:${String(timerRemaining % 60).padStart(2, "0")}`;
+  const start = document.getElementById("timer-start");
+  if (start) start.textContent = timerInterval ? "Pause timer" : "Start timer";
+  const chime = document.getElementById("timer-chime-toggle");
+  if (chime) { const label = timerChimeEnabled ? "Mute activity timer chime" : "Unmute activity timer chime"; chime.setAttribute("aria-pressed", String(timerChimeEnabled)); chime.setAttribute("aria-label", label); chime.setAttribute("title", timerChimeEnabled ? "Activity timer chime on (click to mute)" : "Activity timer chime off (click to unmute)"); }
+}
+function playTimerChime() {
+  if (!timerChimeEnabled) return;
+  try {
+    const audio = new (window.AudioContext || window.webkitAudioContext)();
+    [659.25, 783.99, 987.77].forEach((frequency, index) => {
+      const oscillator = audio.createOscillator(); const gain = audio.createGain();
+      oscillator.type = "sine"; oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, audio.currentTime + index * 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.18, audio.currentTime + index * 0.18 + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + index * 0.18 + 0.55);
+      oscillator.connect(gain); gain.connect(audio.destination);
+      oscillator.start(audio.currentTime + index * 0.18); oscillator.stop(audio.currentTime + index * 0.18 + 0.58);
+    });
+    window.setTimeout(() => audio.close(), 1100);
+  } catch (error) { /* Audio may be unavailable; the visual timer still works. */ }
+}
 const shortcutHint = document.getElementById("search-shortcut-hint");
 if (shortcutHint && !/(Mac|iPhone|iPad|iPod)/i.test(navigator.platform || navigator.userAgent)) {
   shortcutHint.textContent = "Ctrl K";
@@ -2184,6 +2218,31 @@ document.getElementById("activity-grid").addEventListener("keydown", event => {
   }
 });
 document.getElementById("dialog-content").addEventListener("click", event => {
+  const preset = event.target.closest("[data-timer-minutes]");
+  if (preset) {
+    clearInterval(timerInterval); timerInterval = null; timerRemaining = Number(preset.dataset.timerMinutes) * 60;
+    document.querySelectorAll("[data-timer-minutes]").forEach(button => button.classList.toggle("active", button === preset));
+    document.getElementById("timer-status").textContent = "Ready for a little adventure!"; renderTimer(); return;
+  }
+  if (event.target.closest("#timer-start")) {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    else if (timerRemaining > 0) {
+      timerInterval = window.setInterval(() => {
+        timerRemaining -= 1; renderTimer();
+        if (timerRemaining <= 0) { clearInterval(timerInterval); timerInterval = null; timerRemaining = 0; renderTimer(); document.getElementById("timer-status").textContent = "Time's up! You made some lovely memories! ??"; playTimerChime(); }
+      }, 1000);
+      document.getElementById("timer-status").textContent = "Your playtime countdown is on!";
+    }
+    renderTimer(); return;
+  }
+  if (event.target.closest("#timer-reset")) {
+    clearInterval(timerInterval); timerInterval = null; timerRemaining = Number(document.querySelector("[data-timer-minutes].active")?.dataset.timerMinutes || 5) * 60;
+    document.getElementById("timer-status").textContent = "A little countdown makes playtime extra fun!"; renderTimer(); return;
+  }
+  if (event.target.closest("#timer-chime-toggle")) {
+    timerChimeEnabled = !timerChimeEnabled; localStorage.setItem("littleDayMakersTimerChime", String(timerChimeEnabled));
+    const setting = document.getElementById("pref-timer-chime"); if (setting) setting.checked = timerChimeEnabled; renderTimer(); return;
+  }
   const button = event.target.closest("[data-activity-state]");
   if (!button) return;
   toggleActivityState(button.dataset.activityId, button.dataset.activityState);
@@ -2194,6 +2253,10 @@ document.getElementById("wheel-sound-toggle").addEventListener("click", () => {
   wheelSoundEnabled = !wheelSoundEnabled;
   saveWheelPrefs(false);
   if (wheelSoundEnabled) playWheelTick();
+});
+document.getElementById("pref-timer-chime").checked = timerChimeEnabled;
+document.getElementById("pref-timer-chime").addEventListener("change", event => {
+  timerChimeEnabled = event.target.checked; localStorage.setItem("littleDayMakersTimerChime", String(timerChimeEnabled)); renderTimer();
 });
 document.getElementById("pref-wheel-sound").addEventListener("change", event => {
   wheelSoundEnabled = event.target.checked;
@@ -2218,6 +2281,7 @@ document.getElementById("pref-wheel-no-supplies").addEventListener("change", eve
 });
 document.getElementById("open-result-button").addEventListener("click", () => currentActivity && showActivity(currentActivity.id));
 document.getElementById("dialog-close").addEventListener("click", () => document.getElementById("activity-dialog").close());
+document.getElementById("activity-dialog").addEventListener("close", () => { clearInterval(timerInterval); timerInterval = null; });
 document.getElementById("activity-dialog").addEventListener("click", event => {
   if (event.target === event.currentTarget) event.currentTarget.close();
 });

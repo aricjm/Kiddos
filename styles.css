@@ -333,3 +333,28 @@ h1 { margin-bottom: 9px; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; f
   .copy-emoji-button, .use-avatar-button { min-height: 34px; padding: 0 9px; font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+.activity-timer { margin: 19px 0 22px; padding: 17px; border: 1px solid #f1dfc9; border-radius: 17px; background: linear-gradient(135deg, #fff7e9, #fff0eb 58%, #f4efff); }
+.timer-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.timer-heading p { margin: 4px 0 0; color: #6d6264; font-size: 12px; }
+.timer-display { color: #53445b; font-family: var(--heading); font-size: 35px; line-height: 1; font-variant-numeric: tabular-nums; }
+.timer-presets { display: flex; gap: 7px; margin: 13px 0 10px; }
+.timer-presets button { min-height: 32px; padding: 0 13px; border: 1px solid #e9daca; border-radius: 18px; background: #fffdf9; color: #62545b; font-size: 11px; font-weight: 700; cursor: pointer; }
+.timer-presets button.active { border-color: #e58a79; background: #ffe7df; color: #984d43; }
+.timer-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.timer-actions .primary-button { min-height: 37px; padding: 0 16px; font-size: 12px; }
+.timer-actions .activity-state-button { min-height: 37px; padding: 0 11px; }
+.timer-chime-toggle[aria-pressed="false"] { opacity: .72; }
+.timer-status { margin: 9px 0 0; color: #74666c; font-size: 11px; }
+@media (max-width: 620px) { .activity-timer { padding: 14px; } .timer-display { font-size: 30px; } .timer-actions { gap: 6px; } .timer-actions .activity-state-button { padding: 0 9px; } }
+.timer-chime-toggle { width: 37px; height: 37px; }
+.timer-chime-toggle svg { width: 17px; height: 17px; }
+.activity-state-controls { align-items: center; }
+.activity-state-button.state-icon-button { display: inline-grid; width: 42px; min-height: 42px; place-items: center; padding: 0; border-radius: 13px; font-size: 25px; line-height: 1; }
+.activity-state-button.favorite-icon-button { color: #b46b70; }
+.activity-state-button.favorite-icon-button.active { border-color: #e89aa3; background: #ffe8eb; color: #d52f4e; }
+.activity-state-button.done-icon-button { color: #68816c; }
+.activity-state-button.done-icon-button.active { border-color: #9fcaaa; background: #e2f3e5; color: #36844c; }
+.dialog-category-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 42px 8px 0; }
+.dialog-category-row .activity-state-controls { flex: none; gap: 6px; margin: 0; }
+.dialog-category-row .state-icon-button { width: 34px; min-height: 34px; border-radius: 10px; font-size: 21px; }
+.dialog-category-row + h2 { margin-top: 0; }
