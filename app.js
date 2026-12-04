@@ -597,7 +597,6 @@ const emojiGroups = [
   { id: "in-app", name: "In this app", emoji: [...new Set([...categories.map(category => category.emoji), ...activities.map(activity => activity.emoji)])].join(" ") }
 ];
 
-const avatarOptions = "🌟 😊 🥰 😎 🤩 🐶 🐱 🦊 🐻 🐼 🐨 🐸 🦄 🦋 🐝 🐢 🐬 🐙 🦖 🐰 🦁 🐧 🦒 🐳 🌈 🎨 🧸".split(" ");
 let selectedAvatar = "🌟";
 let selectedEmoji = "🌟";
 let selectedEmojiGroup = "all";
@@ -610,15 +609,11 @@ function getAvailableEmojis() {
 function updateAvatarDisplay() {
   document.getElementById("home-avatar").textContent = selectedAvatar;
   document.getElementById("current-avatar").textContent = selectedAvatar;
-  document.querySelectorAll(".avatar-option").forEach(button => {
-    const isSelected = button.dataset.emoji === selectedAvatar;
-    button.classList.toggle("selected", isSelected);
-    button.setAttribute("aria-pressed", String(isSelected));
-  });
 }
 
 function saveAvatar(emoji) {
   selectedAvatar = emoji;
+  selectEmoji(emoji);
   updateAvatarDisplay();
   try {
     localStorage.setItem("littleDayMakersAvatar", emoji);
@@ -627,13 +622,6 @@ function saveAvatar(emoji) {
     document.getElementById("settings-status").textContent = "Avatar changed for now, but couldn't be saved on this device.";
     console.error("Could not save the selected avatar.", error);
   }
-}
-
-function renderAvatarOptions() {
-  document.getElementById("avatar-grid").innerHTML = avatarOptions.map(emoji =>
-    `<button class="avatar-option" type="button" data-emoji="${emoji}" aria-label="Choose ${emoji} as your avatar" aria-pressed="false">${emoji}</button>`
-  ).join("");
-  updateAvatarDisplay();
 }
 
 function renderEmojiFilters() {
@@ -659,7 +647,7 @@ function renderEmojiGrid() {
   }
   document.getElementById("emoji-count").textContent = `${matches.length} ${matches.length === 1 ? "emoji" : "emojis"}`;
   document.getElementById("emoji-grid").innerHTML = matches.map(({ emoji, group }) =>
-    `<button class="emoji-option ${selectedEmoji === emoji ? "selected" : ""}" type="button" data-emoji="${emoji}" aria-label="Preview ${emoji}" aria-pressed="${selectedEmoji === emoji}" title="${group}">${emoji}</button>`
+    `<button class="emoji-option ${selectedEmoji === emoji ? "selected" : ""}" type="button" data-emoji="${emoji}" aria-label="Choose ${emoji} as family avatar" aria-pressed="${selectedEmoji === emoji}" title="${group}">${emoji}</button>`
   ).join("");
   document.getElementById("emoji-grid").classList.toggle("empty", matches.length === 0);
   if (matches.length === 0) document.getElementById("emoji-grid").innerHTML = `<p class="emoji-empty">No emojis found. Try another search.</p>`;
@@ -677,18 +665,54 @@ function selectEmoji(emoji) {
 function initializeSettings() {
   try {
     const savedAvatar = localStorage.getItem("littleDayMakersAvatar");
-    if (savedAvatar && (avatarOptions.includes(savedAvatar) || getAvailableEmojis().includes(savedAvatar))) {
+    if (savedAvatar && getAvailableEmojis().includes(savedAvatar)) {
       selectedAvatar = savedAvatar;
     }
   } catch (error) {
     document.getElementById("settings-status").textContent = "Saved settings aren't available in this browser; you can still choose an avatar for this visit.";
     console.error("Could not load the saved avatar.", error);
   }
+  try {
+    const savedBlocks = localStorage.getItem("littleDayMakersActivityBlocks");
+    if (savedBlocks) {
+      const parsedBlocks = JSON.parse(savedBlocks);
+      if (!Array.isArray(parsedBlocks.categories) || !Array.isArray(parsedBlocks.activities)) {
+        throw new Error("Saved activity blocks have an invalid format.");
+      }
+      blockedCategories = new Set(parsedBlocks.categories.filter(categoryId => categoryById[categoryId]));
+      const activityIds = new Set(activities.map(activity => activity.id));
+      blockedActivities = new Set(parsedBlocks.activities.filter(activityId => activityIds.has(activityId)));
+    }
+  } catch (error) {
+    document.getElementById("settings-status").textContent = "Couldn't load saved activity blocks; you can still manage them for this visit.";
+    console.error("Could not load saved activity blocks.", error);
+  }
+  try {
+    const savedActivityState = localStorage.getItem("littleDayMakersActivityState");
+    if (savedActivityState) {
+      const parsedState = JSON.parse(savedActivityState);
+      if (!Array.isArray(parsedState.favorites) || !Array.isArray(parsedState.done)) {
+        throw new Error("Saved activity status has an invalid format.");
+      }
+      const activityIds = new Set(activities.map(activity => activity.id));
+      favoriteActivities = new Set(parsedState.favorites.filter(activityId => activityIds.has(activityId)));
+      completedActivities = new Set(parsedState.done.filter(activityId => activityIds.has(activityId)));
+    }
+  } catch (error) {
+    document.getElementById("settings-status").textContent = "Couldn't load saved favorites and activity history; you can still update them for this visit.";
+    console.error("Could not load saved activity status.", error);
+  }
   selectedEmoji = selectedAvatar;
-  renderAvatarOptions();
+  updateAvatarDisplay();
   renderEmojiFilters();
   renderEmojiGrid();
   selectEmoji(selectedEmoji);
+  renderBlockedCategories();
+  renderBlockedActivityCategoryOptions();
+  renderBlockedActivityOptions();
+  drawWheel();
+  renderFilters();
+  renderActivities();
 }
 
 const categoryById = Object.fromEntries(categories.map(category => [category.id, category]));
@@ -703,14 +727,182 @@ let selectedCategory = "all";
 let currentActivity = null;
 let wheelRotation = 0;
 let spinning = false;
+let blockedCategories = new Set();
+let blockedActivities = new Set();
+let favoriteActivities = new Set();
+let completedActivities = new Set();
+const favoritesFilter = "favorites";
+
+function isActivityBlocked(activity) {
+  return blockedCategories.has(activity.category) || blockedActivities.has(activity.id);
+}
+
+function getAvailableActivities() {
+  return activities.filter(activity => !isActivityBlocked(activity));
+}
+
+function saveActivityState() {
+  try {
+    localStorage.setItem("littleDayMakersActivityState", JSON.stringify({
+      favorites: [...favoriteActivities],
+      done: [...completedActivities]
+    }));
+  } catch (error) {
+    document.getElementById("settings-status").textContent = "Activity status changed for now, but couldn't be saved on this device.";
+    console.error("Could not save favorites and activity history.", error);
+  }
+}
+
+function getActivityStateBadges(activity) {
+  const badges = [];
+  if (favoriteActivities.has(activity.id)) badges.push('<span class="activity-state-badge favorite-badge" title="Favorite" aria-label="Favorite">♥</span>');
+  if (completedActivities.has(activity.id)) badges.push('<span class="activity-state-badge done-badge" title="Done before" aria-label="Done before">✓</span>');
+  return badges.join("");
+}
+
+function updateResultActivityState() {
+  if (!currentActivity) return;
+  document.getElementById("result-state-indicators").innerHTML = getActivityStateBadges(currentActivity);
+}
+
+function toggleActivityState(activityId, state) {
+  const stateSet = state === "favorite" ? favoriteActivities : completedActivities;
+  if (stateSet.has(activityId)) stateSet.delete(activityId);
+  else stateSet.add(activityId);
+  saveActivityState();
+  renderFilters();
+  renderActivities();
+  updateResultActivityState();
+  updateActivityDialogState(activityId);
+}
+
+function updateActivityDialogState(activityId) {
+  const favoriteButton = document.querySelector(`[data-activity-state="favorite"][data-activity-id="${activityId}"]`);
+  const doneButton = document.querySelector(`[data-activity-state="done"][data-activity-id="${activityId}"]`);
+  const isFavorite = favoriteActivities.has(activityId);
+  const isDone = completedActivities.has(activityId);
+  if (favoriteButton) {
+    favoriteButton.classList.toggle("active", isFavorite);
+    favoriteButton.setAttribute("aria-pressed", String(isFavorite));
+    favoriteButton.innerHTML = `${isFavorite ? "♥" : "♡"} ${isFavorite ? "Favorited" : "Add to favorites"}`;
+  }
+  if (doneButton) {
+    doneButton.classList.toggle("active", isDone);
+    doneButton.setAttribute("aria-pressed", String(isDone));
+    doneButton.innerHTML = `${isDone ? "✓" : "○"} ${isDone ? "Done before" : "Mark as done"}`;
+  }
+}
+
+function renderBlockedCategories() {
+  document.getElementById("blocked-categories").innerHTML = categories.map(category => {
+    const count = activities.filter(activity => activity.category === category.id).length;
+    const isBlocked = blockedCategories.has(category.id);
+    return `<label class="blocked-category"><input type="checkbox" data-block-category="${category.id}" ${isBlocked ? "checked" : ""}><span><b>${category.emoji} ${category.name}</b><small>${isBlocked ? `All ${count} activities blocked` : `Block all ${count} activities`}</small></span></label>`;
+  }).join("");
+}
+
+function renderBlockedActivityCategoryOptions() {
+  const select = document.getElementById("block-activity-category");
+  select.innerHTML = `<option value="all">All categories</option>` + categories.map(category =>
+    `<option value="${category.id}">${category.emoji} ${category.name}</option>`
+  ).join("");
+}
+
+function renderBlockedActivityOptions() {
+  const query = document.getElementById("block-activity-search").value.trim().toLowerCase();
+  const categoryId = document.getElementById("block-activity-category").value;
+  const hint = document.getElementById("blocked-activity-hint");
+  const results = document.getElementById("blocked-activity-results");
+  if (categoryId === "all" && query.length < 2) {
+    hint.textContent = "Choose a category or type at least 2 letters to find activities.";
+    results.innerHTML = "";
+    return;
+  }
+  const matches = activities.filter(activity => {
+    if (categoryId !== "all" && activity.category !== categoryId) return false;
+    const category = categoryById[activity.category];
+    const searchable = [activity.title, activity.description, ...activity.materials, category.name].join(" ").toLowerCase();
+    return !query || searchable.includes(query);
+  });
+  const shown = matches.slice(0, 60);
+  hint.textContent = matches.length > 60
+    ? `Showing 60 of ${matches.length} matches. Add a search term to narrow the list.`
+    : `${matches.length} ${matches.length === 1 ? "activity" : "activities"} found. Check an activity to block it.`;
+  results.innerHTML = shown.map(activity => {
+    const category = categoryById[activity.category];
+    const categoryBlocked = blockedCategories.has(activity.category);
+    return `<label class="blocked-activity"><input type="checkbox" data-block-activity="${activity.id}" ${blockedActivities.has(activity.id) ? "checked" : ""}><span><b>${activity.emoji} ${activity.title}</b><small>${category.name}${categoryBlocked ? " · category is blocked too" : ` · ${activity.materials.length} supplies`}</small></span></label>`;
+  }).join("");
+}
+
+function updateSpinAvailability() {
+  const hasAvailableActivity = getAvailableActivities().length > 0;
+  spinButton.disabled = spinning || !hasAvailableActivity;
+  if (!hasAvailableActivity && !spinning) {
+    spinStatus.textContent = "All activities are blocked. Change your activity settings to spin again.";
+  } else if (hasAvailableActivity && spinStatus.textContent.startsWith("All activities are blocked.")) {
+    spinStatus.textContent = "A fun surprise is just a spin away!";
+  }
+}
+
+function saveActivityBlocks() {
+  try {
+    localStorage.setItem("littleDayMakersActivityBlocks", JSON.stringify({
+      categories: [...blockedCategories],
+      activities: [...blockedActivities]
+    }));
+    document.getElementById("settings-status").textContent = "Activity blocks saved on this device.";
+  } catch (error) {
+    document.getElementById("settings-status").textContent = "Blocks changed for now, but couldn't be saved on this device.";
+    console.error("Could not save activity blocks.", error);
+  }
+  if (currentActivity && isActivityBlocked(currentActivity)) {
+    currentActivity = null;
+    document.getElementById("idea-result").classList.add("hidden");
+    document.getElementById("idea-empty").classList.remove("hidden");
+    document.getElementById("idea-empty").querySelector("p").textContent = "That idea is now blocked. Spin again to find another adventure.";
+  }
+  renderCategories();
+  renderFilters();
+  renderActivities();
+  renderBlockedCategories();
+  renderBlockedActivityOptions();
+  drawWheel();
+  updateSpinAvailability();
+}
 
 function drawWheel() {
   const size = wheel.width;
   const center = size / 2;
   const radius = size / 2 - 12;
-  const slice = (Math.PI * 2) / categories.length;
+  const availableActivities = getAvailableActivities();
+  const wheelCategories = categories.filter(category =>
+    availableActivities.some(activity => activity.category === category.id)
+  );
+  const slice = wheelCategories.length ? (Math.PI * 2) / wheelCategories.length : 0;
   context.clearRect(0, 0, size, size);
-  categories.forEach((category, index) => {
+  wheel.setAttribute(
+    "aria-label",
+    wheelCategories.length
+      ? `Wheel with ${wheelCategories.length} available ${wheelCategories.length === 1 ? "activity category" : "activity categories"}: ${wheelCategories.map(category => category.name).join(", ")}.`
+      : "The activity wheel has no available categories. Change activity settings to add adventures."
+  );
+  if (!wheelCategories.length) {
+    context.beginPath();
+    context.arc(center, center, radius, 0, Math.PI * 2);
+    context.strokeStyle = "#e9e1d7";
+    context.lineWidth = 5;
+    context.stroke();
+    context.fillStyle = "#8d7a70";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.font = "600 19px 'DM Sans', 'Segoe UI', sans-serif";
+    context.fillText("No adventures", center, center - 10);
+    context.font = "14px 'DM Sans', 'Segoe UI', sans-serif";
+    context.fillText("available", center, center + 16);
+    return;
+  }
+  wheelCategories.forEach((category, index) => {
     const start = -Math.PI / 2 + index * slice;
     const end = start + slice;
     context.beginPath();
@@ -728,10 +920,10 @@ function drawWheel() {
     context.rotate(mid + Math.PI / 2);
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.font = `${categories.length > 6 ? 23 : 30}px 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif`;
+    context.font = `${wheelCategories.length > 6 ? 23 : 30}px 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif`;
     context.fillText(category.emoji, 0, -13);
     context.fillStyle = category.text;
-    context.font = categories.length > 6 ? "700 10px 'DM Sans', 'Segoe UI', sans-serif" : "700 13px 'DM Sans', 'Segoe UI', sans-serif";
+    context.font = wheelCategories.length > 6 ? "700 10px 'DM Sans', 'Segoe UI', sans-serif" : "700 13px 'DM Sans', 'Segoe UI', sans-serif";
     const wheelLabels = {
       crafts: ["ARTS", "& CRAFTS"],
       move: ["PHYSICAL", "PLAY"],
@@ -744,7 +936,7 @@ function drawWheel() {
       quiet: ["QUIET", "TIME"]
     };
     const labelLines = wheelLabels[category.id];
-    labelLines.forEach((line, lineIndex) => context.fillText(line, 0, 9 + lineIndex * (categories.length > 6 ? 12 : 15)));
+    labelLines.forEach((line, lineIndex) => context.fillText(line, 0, 9 + lineIndex * (wheelCategories.length > 6 ? 12 : 15)));
     context.restore();
   });
   context.beginPath();
@@ -756,33 +948,42 @@ function drawWheel() {
 
 function renderCategories() {
   homeCategories.innerHTML = categories.map(category => {
-    const count = activities.filter(activity => activity.category === category.id).length;
-    return `<button type="button" class="category-card" data-category="${category.id}" style="background:${category.color};border-color:${category.color}"><span class="category-emoji" aria-hidden="true">${category.emoji}</span><strong>${category.name}</strong><small>${count} little ideas · ${category.description}</small></button>`;
+    const count = getAvailableActivities().filter(activity => activity.category === category.id).length;
+    const status = count ? `${count} available ideas` : "Blocked in settings";
+    return `<button type="button" class="category-card" data-category="${category.id}" style="background:${category.color};border-color:${category.color}"><span class="category-emoji" aria-hidden="true">${category.emoji}</span><strong>${category.name}</strong><small>${status} · ${category.description}</small></button>`;
   }).join("");
 }
 
 function renderFilters() {
-  const allCount = activities.length;
-  filterContainer.innerHTML = `<button type="button" class="filter-chip ${selectedCategory === "all" ? "active" : ""}" data-filter="all">All ideas <span>(${allCount})</span></button>` +
+  const availableActivities = getAvailableActivities();
+  const allCount = availableActivities.length;
+  const favoriteCount = availableActivities.filter(activity => favoriteActivities.has(activity.id)).length;
+  filterContainer.innerHTML = `<button type="button" class="filter-chip ${selectedCategory === "all" ? "active" : ""}" data-filter="all">All ideas <span>(${allCount})</span></button><button type="button" class="filter-chip ${selectedCategory === favoritesFilter ? "active" : ""}" data-filter="${favoritesFilter}">♥ Favorites <span>(${favoriteCount})</span></button>` +
     categories.map(category => {
-      const count = activities.filter(activity => activity.category === category.id).length;
+      const count = availableActivities.filter(activity => activity.category === category.id).length;
       return `<button type="button" class="filter-chip ${selectedCategory === category.id ? "active" : ""}" data-filter="${category.id}">${category.emoji} ${category.shortName} <span>(${count})</span></button>`;
     }).join("");
 }
 
 function renderActivities() {
   const query = searchInput.value.trim().toLowerCase();
-  const filtered = activities.filter(activity => {
-    const matchesCategory = selectedCategory === "all" || activity.category === selectedCategory;
+  const filtered = getAvailableActivities().filter(activity => {
+    const matchesCategory = selectedCategory === "all"
+      || (selectedCategory === favoritesFilter ? favoriteActivities.has(activity.id) : activity.category === selectedCategory);
     const searchable = [activity.title, activity.description, ...activity.materials, ...activity.steps, categoryById[activity.category].name].join(" ").toLowerCase();
     return matchesCategory && (!query || searchable.includes(query));
   });
   document.getElementById("library-count").textContent = `${filtered.length} ${filtered.length === 1 ? "little adventure" : "little adventures"}`;
   document.getElementById("no-results").classList.toggle("hidden", filtered.length > 0);
+  document.querySelector("#no-results p").textContent = selectedCategory === favoritesFilter && !query
+    ? "Tap the heart on an activity to save it here."
+    : "Try another search or choose a different category.";
   document.getElementById("activity-grid").classList.toggle("hidden", filtered.length === 0);
   document.getElementById("activity-grid").innerHTML = filtered.map(activity => {
     const category = categoryById[activity.category];
-    return `<article class="activity-card" tabindex="0" role="button" data-activity="${activity.id}" aria-label="Open ${activity.title} activity"><div class="card-art" style="background:${category.color}" aria-hidden="true">${activity.emoji}</div><div class="card-content"><span class="category-pill" style="background:${category.color}">${category.emoji} ${category.name}</span><h3>${activity.title}</h3><p>${activity.description}</p><div class="card-meta"><span>◷ ${activity.time}</span><span>${activity.age} · grown-up nearby</span></div></div></article>`;
+    const stateBadges = getActivityStateBadges(activity);
+    const stateSummary = [favoriteActivities.has(activity.id) ? "favorite" : "", completedActivities.has(activity.id) ? "done before" : ""].filter(Boolean).join(", ");
+    return `<article class="activity-card" tabindex="0" role="button" data-activity="${activity.id}" aria-label="Open ${activity.title} activity${stateSummary ? `, ${stateSummary}` : ""}"><div class="card-art" style="background:${category.color}" aria-hidden="true">${activity.emoji}<span class="activity-state-indicators">${stateBadges}</span></div><div class="card-content"><span class="category-pill" style="background:${category.color}">${category.emoji} ${category.name}</span><h3>${activity.title}</h3><p>${activity.description}</p><div class="card-meta"><span>◷ ${activity.time}</span><span>${activity.age} · grown-up nearby</span></div></div></article>`;
   }).join("");
 }
 
@@ -815,19 +1016,27 @@ function renderIdea(activity) {
   document.getElementById("result-time").textContent = `◷ ${activity.time}`;
   document.getElementById("result-age").textContent = `♡ ${activity.age}`;
   document.getElementById("result-grownup").textContent = "☀ Grown-up nearby";
+  updateResultActivityState();
   spinStatus.textContent = `Your ${category.name.toLowerCase()} adventure is ready!`;
 }
 
 function spinWheel() {
   if (spinning) return;
+  const availableCategories = categories.filter(category =>
+    getAvailableActivities().some(activity => activity.category === category.id)
+  );
+  if (!availableCategories.length) {
+    updateSpinAvailability();
+    return;
+  }
   spinning = true;
   spinButton.disabled = true;
   spinStatus.textContent = "Spinning up a little adventure…";
-  const categoryIndex = Math.floor(Math.random() * categories.length);
-  const category = categories[categoryIndex];
-  const options = activities.filter(activity => activity.category === category.id);
+  const category = availableCategories[Math.floor(Math.random() * availableCategories.length)];
+  const categoryIndex = availableCategories.indexOf(category);
+  const options = getAvailableActivities().filter(activity => activity.category === category.id);
   const activity = options[Math.floor(Math.random() * options.length)];
-  const sliceDegrees = 360 / categories.length;
+  const sliceDegrees = 360 / availableCategories.length;
   const targetDegrees = 360 - (categoryIndex + .5) * sliceDegrees;
   const currentDegrees = ((wheelRotation % 360) + 360) % 360;
   const extraDegrees = 360 * (5 + Math.floor(Math.random() * 3));
@@ -836,7 +1045,8 @@ function spinWheel() {
   window.setTimeout(() => {
     renderIdea(activity);
     spinning = false;
-    spinButton.disabled = false;
+    drawWheel();
+    updateSpinAvailability();
   }, 4450);
 }
 
@@ -845,7 +1055,8 @@ function showActivity(activityId) {
   if (!activity) return;
   const category = categoryById[activity.category];
   const content = document.getElementById("dialog-content");
-  content.innerHTML = `<div class="dialog-art" style="background:${category.color}" aria-hidden="true">${activity.emoji}</div><span class="category-pill" style="background:${category.color}">${category.emoji} ${category.name}</span><h2 id="dialog-title">${activity.title}</h2><p class="dialog-description">${activity.description}</p><div class="dialog-meta"><span>◷ ${activity.time}</span><span>♡ ${activity.age}</span><span>☀ Grown-up nearby</span></div><h3>What you'll need</h3><ul class="materials-list">${activity.materials.map(item => `<li>${item}</li>`).join("")}</ul><h3>Let's do it together</h3><ol class="steps-list">${activity.steps.map(step => `<li>${step}</li>`).join("")}</ol><div class="grownup-tip"><strong>Grown-up note:</strong> ${activity.tip}</div>`;
+  content.innerHTML = `<div class="dialog-art" style="background:${category.color}" aria-hidden="true">${activity.emoji}</div><span class="category-pill" style="background:${category.color}">${category.emoji} ${category.name}</span><h2 id="dialog-title">${activity.title}</h2><p class="dialog-description">${activity.description}</p><div class="activity-state-controls"><button type="button" class="activity-state-button" data-activity-state="favorite" data-activity-id="${activity.id}" aria-pressed="false"></button><button type="button" class="activity-state-button" data-activity-state="done" data-activity-id="${activity.id}" aria-pressed="false"></button></div><div class="dialog-meta"><span>◷ ${activity.time}</span><span>♡ ${activity.age}</span><span>☀ Grown-up nearby</span></div><h3>What you'll need</h3><ul class="materials-list">${activity.materials.map(item => `<li>${item}</li>`).join("")}</ul><h3>Let's do it together</h3><ol class="steps-list">${activity.steps.map(step => `<li>${step}</li>`).join("")}</ol><div class="grownup-tip"><strong>Grown-up note:</strong> ${activity.tip}</div>`;
+  updateActivityDialogState(activity.id);
   const dialogTitle = content.querySelector("#dialog-title");
   if (dialogTitle) dialogTitle.tabIndex = -1;
   document.getElementById("activity-dialog").showModal();
@@ -857,6 +1068,7 @@ renderCategories();
 renderFilters();
 renderActivities();
 initializeSettings();
+updateSpinAvailability();
 
 document.querySelectorAll(".nav-link").forEach(button => button.addEventListener("click", () => {
   if (button.dataset.view === "library") openLibrary();
@@ -886,6 +1098,11 @@ document.getElementById("activity-grid").addEventListener("keydown", event => {
     showActivity(card.dataset.activity);
   }
 });
+document.getElementById("dialog-content").addEventListener("click", event => {
+  const button = event.target.closest("[data-activity-state]");
+  if (!button) return;
+  toggleActivityState(button.dataset.activityId, button.dataset.activityState);
+});
 spinButton.addEventListener("click", spinWheel);
 document.getElementById("another-button").addEventListener("click", spinWheel);
 document.getElementById("open-result-button").addEventListener("click", () => currentActivity && showActivity(currentActivity.id));
@@ -899,9 +1116,21 @@ document.getElementById("settings-close").addEventListener("click", () => settin
 settingsDialog.addEventListener("click", event => {
   if (event.target === settingsDialog) settingsDialog.close();
 });
-document.getElementById("avatar-grid").addEventListener("click", event => {
-  const option = event.target.closest("[data-emoji]");
-  if (option) saveAvatar(option.dataset.emoji);
+document.getElementById("blocked-categories").addEventListener("change", event => {
+  const checkbox = event.target.closest("[data-block-category]");
+  if (!checkbox) return;
+  if (checkbox.checked) blockedCategories.add(checkbox.dataset.blockCategory);
+  else blockedCategories.delete(checkbox.dataset.blockCategory);
+  saveActivityBlocks();
+});
+document.getElementById("block-activity-search").addEventListener("input", renderBlockedActivityOptions);
+document.getElementById("block-activity-category").addEventListener("change", renderBlockedActivityOptions);
+document.getElementById("blocked-activity-results").addEventListener("change", event => {
+  const checkbox = event.target.closest("[data-block-activity]");
+  if (!checkbox) return;
+  if (checkbox.checked) blockedActivities.add(checkbox.dataset.blockActivity);
+  else blockedActivities.delete(checkbox.dataset.blockActivity);
+  saveActivityBlocks();
 });
 document.getElementById("emoji-filters").addEventListener("click", event => {
   const button = event.target.closest("[data-emoji-group]");

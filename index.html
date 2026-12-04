@@ -71,6 +71,7 @@
                   <button class="text-button" id="another-button" type="button">Try another ↗</button>
                 </div>
                 <div class="result-art" id="result-art" aria-hidden="true"></div>
+                <div class="activity-state-indicators" id="result-state-indicators" aria-label="Activity status"></div>
                 <h2 id="result-title"></h2>
                 <p class="result-description" id="result-description"></p>
                 <div class="activity-meta">
@@ -112,6 +113,7 @@
           </label>
           <div class="filter-row" id="category-filters" aria-label="Filter activities by category"></div>
           <div class="library-count" id="library-count" aria-live="polite"></div>
+          <p class="activity-state-key"><span class="favorite-badge" aria-hidden="true">♥</span> Favorite <span class="done-badge" aria-hidden="true">✓</span> Done before</p>
           <div class="activity-grid" id="activity-grid"></div>
           <div class="no-results hidden" id="no-results">
             <span aria-hidden="true">🕵️</span>
@@ -134,26 +136,16 @@
       <div class="settings-content">
         <p class="eyebrow"><span class="sparkle">✦</span> MAKE IT YOURS</p>
         <h2 id="settings-title">Little day settings</h2>
-        <p class="settings-intro">Pick a family avatar and explore the emojis you can use in the app.</p>
+        <p class="settings-intro">Choose any emoji as your family avatar, then customize which activities are available.</p>
         <p class="settings-status" id="settings-status" aria-live="polite"></p>
 
-        <section class="settings-section" aria-labelledby="avatar-heading">
+        <section class="settings-section emoji-section" aria-labelledby="avatar-heading">
           <div class="settings-section-heading">
             <div>
               <h3 id="avatar-heading">Choose your family avatar</h3>
-              <p>Pick a favorite to show beside Adalynn and Lillian.</p>
+              <p>Browse, search, or tap any emoji to preview it, then use it as your avatar.</p>
             </div>
             <span class="current-avatar" id="current-avatar" aria-label="Current avatar">🌟</span>
-          </div>
-          <div class="avatar-grid" id="avatar-grid" aria-label="Avatar choices"></div>
-        </section>
-
-        <section class="settings-section emoji-section" aria-labelledby="emoji-heading">
-          <div class="settings-section-heading">
-            <div>
-              <h3 id="emoji-heading">Emoji library</h3>
-              <p>Browse, search, or tap an emoji to preview it.</p>
-            </div>
             <span class="emoji-count" id="emoji-count"></span>
           </div>
           <label class="emoji-search" for="emoji-search">
@@ -166,9 +158,30 @@
             <span class="emoji-preview" id="emoji-preview" aria-hidden="true">🌟</span>
             <span class="emoji-selection-label" id="emoji-selection-label">Choose an emoji</span>
             <button type="button" class="copy-emoji-button" id="copy-emoji-button" disabled>Copy</button>
-            <button type="button" class="use-avatar-button" id="use-avatar-button" disabled>Use as avatar</button>
+            <button type="button" class="use-avatar-button" id="use-avatar-button" disabled>Use as family avatar</button>
           </div>
         </section>
+
+        <section class="settings-section" aria-labelledby="activity-controls-heading">
+          <div class="settings-section-heading">
+            <div>
+              <h3 id="activity-controls-heading">Activities to avoid</h3>
+              <p>Block a whole category or hide specific activities when you don't have the supplies.</p>
+            </div>
+          </div>
+          <div class="blocked-categories" id="blocked-categories" aria-label="Categories to block"></div>
+          <label class="block-activity-search" for="block-activity-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="block-activity-search" type="search" placeholder="Find an activity or supply, like “tape”…" autocomplete="off">
+          </label>
+          <label class="block-activity-category-label" for="block-activity-category">Limit search to a category</label>
+          <select class="block-activity-category" id="block-activity-category">
+            <option value="all">All categories</option>
+          </select>
+          <p class="blocked-activity-hint" id="blocked-activity-hint">Choose a category or type at least 2 letters to find activities.</p>
+          <div class="blocked-activity-results" id="blocked-activity-results" aria-live="polite"></div>
+        </section>
+
       </div>
     </dialog>
     <script src="app.js"></script>
