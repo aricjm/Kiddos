@@ -1955,26 +1955,40 @@ function playWheelTick() {
   }
 }
 
-function playCelebrationChime() {
+const categoryMelodies = {
+  crafts: { type: "sine", gain: 0.055, notes: [[523.25, 0, 0.28], [659.25, 0.08, 0.28], [783.99, 0.16, 0.3], [880, 0.24, 0.36]] },
+  move: { type: "triangle", gain: 0.05, notes: [[392, 0, 0.14], [523.25, 0.09, 0.14], [659.25, 0.18, 0.16], [783.99, 0.27, 0.3]] },
+  learn: { type: "sine", gain: 0.055, notes: [[587.33, 0, 0.22], [739.99, 0.09, 0.22], [880, 0.18, 0.38]] },
+  cook: { type: "sine", gain: 0.055, notes: [[440, 0, 0.11, 560], [523.25, 0.11, 0.11, 660], [1046.5, 0.23, 0.38]] },
+  games: { type: "triangle", gain: 0.05, notes: [[523.25, 0, 0.14], [659.25, 0.08, 0.14], [587.33, 0.16, 0.14], [783.99, 0.24, 0.36]] },
+  music: { type: "sine", gain: 0.055, notes: [[523.25, 0, 0.15], [587.33, 0.075, 0.15], [659.25, 0.15, 0.15], [783.99, 0.225, 0.18], [1046.5, 0.31, 0.38]] },
+  imagination: { type: "sine", gain: 0.05, notes: [[659.25, 0, 0.34], [783.99, 0.08, 0.36], [987.77, 0.16, 0.38], [1318.51, 0.24, 0.45]] },
+  nature: { type: "sine", gain: 0.05, notes: [[987.77, 0, 0.13, 1318.51], [1174.66, 0.15, 0.18, 1567.98], [1046.5, 0.34, 0.3]] },
+  quiet: { type: "sine", gain: 0.038, notes: [[440, 0, 0.42], [392, 0.22, 0.45], [329.63, 0.44, 0.55]] },
+  christmas: { type: "sine", gain: 0.055, notes: [[659.25, 0, 0.16], [659.25, 0.13, 0.16], [659.25, 0.26, 0.26], [783.99, 0.48, 0.18], [1046.5, 0.62, 0.38]] }
+};
+
+function playCelebrationChime(categoryId) {
   if (!wheelSoundEnabled) return;
   const audioCtx = getWheelAudioContext();
   if (!audioCtx) return;
   try {
-    const notes = [523.25, 659.25, 783.99, 1046.5];
+    const melody = categoryMelodies[categoryId] || categoryMelodies.crafts;
     const startTime = audioCtx.currentTime;
-    notes.forEach((frequency, index) => {
-      const noteStart = startTime + index * 0.075;
+    melody.notes.forEach(([frequency, offset, duration, slideTo]) => {
+      const noteStart = startTime + offset;
       const oscillator = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      oscillator.type = "sine";
+      oscillator.type = melody.type;
       oscillator.frequency.setValueAtTime(frequency, noteStart);
+      if (slideTo) oscillator.frequency.exponentialRampToValueAtTime(slideTo, noteStart + duration * 0.85);
       gain.gain.setValueAtTime(0.0001, noteStart);
-      gain.gain.linearRampToValueAtTime(0.06, noteStart + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + 0.36);
+      gain.gain.linearRampToValueAtTime(melody.gain, noteStart + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + duration);
       oscillator.connect(gain);
       gain.connect(audioCtx.destination);
       oscillator.start(noteStart);
-      oscillator.stop(noteStart + 0.38);
+      oscillator.stop(noteStart + duration + 0.02);
     });
   } catch (error) {
     console.error("Could not play celebration chime.", error);
@@ -2088,7 +2102,7 @@ function spinWheel() {
     spinning = false;
     drawWheel();
     updateSpinAvailability();
-    playCelebrationChime();
+    playCelebrationChime(activity.category);
     triggerCelebration();
   }, prefersReducedMotion ? 60 : 4450);
 }
