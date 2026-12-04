@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff9ef">
+    <meta name="description" content="Colorful, easy-to-follow activity ideas for little ones and their grown-ups.">
+    <title>Little Day Makers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Little Day Makers home">
+          <span class="brand-mark" aria-hidden="true">✿</span>
+          <span>little day <b>makers</b></span>
+        </a>
+        <nav class="top-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="home">Spin for an idea</button>
+          <button class="nav-link" data-view="library">Activity library</button>
+        </nav>
+        <span class="header-note"><span aria-hidden="true">☀️</span> Made for little moments</span>
+      </header>
+
+      <main>
+        <section class="view active" id="home-view" aria-labelledby="welcome-title">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="sparkle">✦</span> A LITTLE IDEA FOR A LOVELY DAY</p>
+              <h1 id="welcome-title">What should we<br class="mobile-break"> make today?</h1>
+              <p class="welcome-copy">A little spin, a big adventure. Pick an idea and make a memory together.</p>
+            </div>
+            <div class="name-stickers" aria-label="For Adalynn and Lillian">
+              <span class="sticker sticker-peach">For Adalynn <b>♡</b></span>
+              <span class="sticker sticker-lilac">and Lillian <b>♡</b></span>
+            </div>
+          </div>
+
+          <div class="spin-layout">
+            <section class="wheel-card" aria-label="Random activity spinner">
+              <div class="wheel-heading">
+                <span class="mini-label">THE BIG IDEA WHEEL</span>
+                <span class="wheel-hint">Where will it take us?</span>
+              </div>
+              <div class="wheel-wrap">
+                <span class="wheel-pointer" aria-hidden="true"></span>
+                <canvas id="wheel" width="520" height="520" role="img" aria-label="Wheel with five activity categories: arts and crafts, physical activities, learning, cooking, and games."></canvas>
+                <div class="wheel-center" aria-hidden="true"><span>let's</span><b>go!</b><i>✦</i></div>
+              </div>
+              <button id="spin-button" class="spin-button"><span aria-hidden="true">✦</span> SPIN FOR AN IDEA <span aria-hidden="true">✦</span></button>
+              <p id="spin-status" class="spin-status" aria-live="polite">A fun surprise is just a spin away!</p>
+            </section>
+
+            <section class="idea-card" id="idea-card" aria-live="polite" aria-label="Your activity idea">
+              <div class="idea-empty" id="idea-empty">
+                <span class="empty-illustration" aria-hidden="true">🎈</span>
+                <span class="mini-label">YOUR NEXT LITTLE ADVENTURE</span>
+                <h2>Ready when<br>you are!</h2>
+                <p>Spin the wheel and we'll find a just-right activity for your day.</p>
+                <div class="doodle-row" aria-hidden="true"><span>✿</span><span>✧</span><span>♡</span></div>
+              </div>
+              <div class="idea-result hidden" id="idea-result">
+                <div class="result-topline">
+                  <span class="category-pill" id="result-category"></span>
+                  <button class="text-button" id="another-button" type="button">Try another ↗</button>
+                </div>
+                <div class="result-art" id="result-art" aria-hidden="true"></div>
+                <h2 id="result-title"></h2>
+                <p class="result-description" id="result-description"></p>
+                <div class="activity-meta">
+                  <span id="result-time"></span>
+                  <span id="result-age"></span>
+                  <span id="result-grownup"></span>
+                </div>
+                <button class="primary-button" id="open-result-button" type="button">Let's do this <span aria-hidden="true">→</span></button>
+              </div>
+            </section>
+          </div>
+
+          <section class="category-section">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow"><span class="sparkle">✦</span> PICK YOUR KIND OF FUN</p>
+                <h2>Or choose an adventure</h2>
+              </div>
+              <button class="subtle-link" data-view="library">See all activities <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="category-grid" id="home-categories"></div>
+          </section>
+          <p class="grownup-note"><span aria-hidden="true">💛</span> Little hands, big ideas. Every activity is best enjoyed with a grown-up nearby.</p>
+        </section>
+
+        <section class="view library-view" id="library-view" aria-labelledby="library-title">
+          <div class="library-hero">
+            <div>
+              <p class="eyebrow"><span class="sparkle">✦</span> YOUR IDEA BOX</p>
+              <h1 id="library-title">Find your next<br class="mobile-break"> favorite thing.</h1>
+              <p class="welcome-copy">Browse by category or search for the perfect little plan.</p>
+            </div>
+            <span class="library-doodle" aria-hidden="true">🧺</span>
+          </div>
+          <label class="search-box" for="activity-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="activity-search" type="search" placeholder="Try “paint”, “outside”, or “counting”…" autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="filter-row" id="category-filters" aria-label="Filter activities by category"></div>
+          <div class="library-count" id="library-count" aria-live="polite"></div>
+          <div class="activity-grid" id="activity-grid"></div>
+          <div class="no-results hidden" id="no-results">
+            <span aria-hidden="true">🕵️</span>
+            <h2>No little adventures found</h2>
+            <p>Try another search or choose a different category.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer"><span>little day <b>makers</b> <span aria-hidden="true">✿</span></span><span>Small moments make the sweetest memories.</span></footer>
+    </div>
+
+    <dialog class="activity-dialog" id="activity-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Close activity details">×</button>
+      <div class="dialog-content" id="dialog-content"></div>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
