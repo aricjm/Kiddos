@@ -1780,6 +1780,15 @@ function renderFilters() {
       const count = availableActivities.filter(activity => activity.category === category.id).length;
       return `<button type="button" class="filter-chip ${selectedCategory === category.id ? "active" : ""}" data-filter="${category.id}">${category.emoji} ${category.shortName} <span>(${count})</span></button>`;
     }).join("");
+  const mobileCategorySelect = document.getElementById("mobile-category-filter");
+  if (mobileCategorySelect) {
+    mobileCategorySelect.innerHTML = `<option value="all">All ideas (${allCount})</option><option value="${favoritesFilter}">♥ Favorites (${favoriteCount})</option>` +
+      categories.map(category => {
+        const count = availableActivities.filter(activity => activity.category === category.id).length;
+        return `<option value="${category.id}">${category.emoji} ${category.name} (${count})</option>`;
+      }).join("");
+    mobileCategorySelect.value = selectedCategory;
+  }
 }
 
 function renderQuickFilters() {
@@ -2118,6 +2127,11 @@ filterContainer.addEventListener("click", event => {
   const button = event.target.closest("[data-filter]");
   if (!button) return;
   selectedCategory = button.dataset.filter;
+  renderFilters();
+  renderActivities();
+});
+document.getElementById("mobile-category-filter").addEventListener("change", event => {
+  selectedCategory = event.target.value;
   renderFilters();
   renderActivities();
 });

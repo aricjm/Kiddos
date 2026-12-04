@@ -17,7 +17,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button { color: inherit; }
 .page-shell { max-width: 1440px; min-height: 100vh; margin: auto; padding: 0 56px; overflow: hidden; }
 .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f0e9df; }
@@ -135,6 +135,9 @@ h1 { margin-bottom: 9px; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; f
 .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 10px; }
 .filter-chip { min-height: 36px; padding: 0 14px; border: 1px solid #ede5db; border-radius: 20px; background: #fffefd; color: #5e5861; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; }
 .filter-chip.active, .filter-chip:hover { border-color: #f18e7a; background: #fff0e7; color: #9c493d; }
+.mobile-category-filter { display: none; }
+.mobile-category-label { color: #676161; font-size: 11px; font-weight: 700; }
+.mobile-category-select { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #ede5db; border-radius: 13px; background: white; color: var(--ink); font-size: 13px; font-weight: 700; box-shadow: 0 3px 12px #7155320a; }
 .quick-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 0 0 14px; }
 .quick-filter-chip { min-height: 32px; padding: 0 12px; border: 1px dashed #d8cabe; border-radius: 18px; background: #fffbf5; color: #595259; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all .15s; }
 .quick-filter-chip:hover { border-color: #9ec8b2; background: #f2f9f4; color: #2f5c42; }
@@ -297,10 +300,10 @@ h1 { margin-bottom: 9px; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; f
   .search-box { height: 47px; gap: 8px; padding: 0 11px; }
   .search-box input { font-size: 13px; }
   .search-box kbd { display: none; }
-  .filter-row { gap: 6px; margin: 13px 0 9px; }
-  .filter-chip { min-height: 33px; padding: 0 11px; font-size: 11px; }
+  .filter-row { display: none; }
+  .mobile-category-filter { display: flex; flex-direction: column; gap: 5px; margin: 13px 0 10px; }
   .quick-filter-row { gap: 6px; margin: 0 0 11px; }
-  .quick-filter-chip { min-height: 30px; padding: 0 10px; font-size: 10.5px; }
+  .quick-filter-chip { min-height: 32px; padding: 0 11px; font-size: 11px; }
   .activity-grid { grid-template-columns: 1fr; gap: 10px; }
   .activity-card { display: grid; grid-template-columns: 90px 1fr; min-height: 112px; }
   .card-art { height: 100%; min-height: 112px; font-size: 40px; }
