@@ -1286,7 +1286,18 @@ function initializeSettings() {
     document.getElementById("settings-status").textContent = "Couldn't load saved favorites and activity history; you can still update them for this visit.";
     console.error("Could not load saved activity status.", error);
   }
+  try {
+    const savedWheelPrefs = localStorage.getItem("littleDayMakersWheelPrefs");
+    if (savedWheelPrefs) {
+      const parsedPrefs = JSON.parse(savedWheelPrefs);
+      if (typeof parsedPrefs.sound === "boolean") wheelSoundEnabled = parsedPrefs.sound;
+      if (typeof parsedPrefs.celebration === "boolean") wheelCelebrationEnabled = parsedPrefs.celebration;
+    }
+  } catch (error) {
+    console.error("Could not load saved wheel preferences.", error);
+  }
   selectedEmoji = selectedAvatar;
+  syncWheelPrefControls();
   updateAvatarDisplay();
   renderEmojiFilters();
   renderEmojiGrid();
@@ -1311,6 +1322,11 @@ let selectedCategory = "all";
 let currentActivity = null;
 let wheelRotation = 0;
 let spinning = false;
+let wheelSoundEnabled = true;
+let wheelCelebrationEnabled = true;
+let wheelAudioContext = null;
+let spinTickFrame = null;
+let celebrationCleanupTimer = null;
 let blockedCategories = new Set();
 let blockedActivities = new Set();
 let favoriteActivities = new Set();
@@ -1605,6 +1621,169 @@ function renderIdea(activity) {
   spinStatus.textContent = `Your ${category.name.toLowerCase()} adventure is ready!`;
 }
 
+function syncWheelPrefControls() {
+  const quickToggle = document.getElementById("wheel-sound-toggle");
+  const soundCheckbox = document.getElementById("pref-wheel-sound");
+  const celebrationCheckbox = document.getElementById("pref-wheel-celebration");
+  if (quickToggle) {
+    const label = wheelSoundEnabled ? "Mute wheel sound" : "Unmute wheel sound";
+    const title = wheelSoundEnabled ? "Wheel sound on (click to mute)" : "Wheel sound off (click to unmute)";
+    quickToggle.setAttribute("aria-pressed", String(wheelSoundEnabled));
+    quickToggle.setAttribute("aria-label", label);
+    quickToggle.setAttribute("title", title);
+  }
+  if (soundCheckbox) soundCheckbox.checked = wheelSoundEnabled;
+  if (celebrationCheckbox) celebrationCheckbox.checked = wheelCelebrationEnabled;
+}
+
+function saveWheelPrefs(showStatus = true) {
+  syncWheelPrefControls();
+  try {
+    localStorage.setItem("littleDayMakersWheelPrefs", JSON.stringify({
+      sound: wheelSoundEnabled,
+      celebration: wheelCelebrationEnabled
+    }));
+    if (showStatus) {
+      document.getElementById("settings-status").textContent = "Wheel preferences saved on this device.";
+    }
+  } catch (error) {
+    if (showStatus) {
+      document.getElementById("settings-status").textContent = "Preferences updated for now, but couldn't be saved on this device.";
+    }
+    console.error("Could not save wheel preferences.", error);
+  }
+}
+
+function getWheelAudioContext() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  try {
+    if (!wheelAudioContext) wheelAudioContext = new AudioCtx();
+    if (wheelAudioContext.state === "suspended") {
+      wheelAudioContext.resume().catch(() => {});
+    }
+    return wheelAudioContext;
+  } catch (error) {
+    console.error("Audio playback isn't available in this browser.", error);
+    return null;
+  }
+}
+
+function playWheelTick() {
+  if (!wheelSoundEnabled) return;
+  const audioCtx = getWheelAudioContext();
+  if (!audioCtx) return;
+  try {
+    const now = audioCtx.currentTime;
+    const oscillator = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    oscillator.type = "triangle";
+    oscillator.frequency.setValueAtTime(700, now);
+    oscillator.frequency.exponentialRampToValueAtTime(300, now + 0.028);
+    gain.gain.setValueAtTime(0.045, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+    oscillator.connect(gain);
+    gain.connect(audioCtx.destination);
+    oscillator.start(now);
+    oscillator.stop(now + 0.035);
+  } catch (error) {
+    console.error("Could not play wheel tick.", error);
+  }
+}
+
+function playCelebrationChime() {
+  if (!wheelSoundEnabled) return;
+  const audioCtx = getWheelAudioContext();
+  if (!audioCtx) return;
+  try {
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    const startTime = audioCtx.currentTime;
+    notes.forEach((frequency, index) => {
+      const noteStart = startTime + index * 0.075;
+      const oscillator = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, noteStart);
+      gain.gain.setValueAtTime(0.0001, noteStart);
+      gain.gain.linearRampToValueAtTime(0.06, noteStart + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + 0.36);
+      oscillator.connect(gain);
+      gain.connect(audioCtx.destination);
+      oscillator.start(noteStart);
+      oscillator.stop(noteStart + 0.38);
+    });
+  } catch (error) {
+    console.error("Could not play celebration chime.", error);
+  }
+}
+
+function getCurrentWheelDegrees() {
+  const transform = getComputedStyle(wheel).transform;
+  if (!transform || transform === "none") return 0;
+  try {
+    const matrix = new DOMMatrix(transform);
+    return Math.atan2(matrix.b, matrix.a) * (180 / Math.PI);
+  } catch (error) {
+    return 0;
+  }
+}
+
+function trackSpinTicks(sliceDegrees, startRotation) {
+  if (spinTickFrame) cancelAnimationFrame(spinTickFrame);
+  let lastRaw = getCurrentWheelDegrees();
+  let trackedRotation = startRotation;
+  let lastTickIndex = Math.floor(trackedRotation / sliceDegrees);
+  function step() {
+    if (!spinning) return;
+    const raw = getCurrentWheelDegrees();
+    const delta = ((raw - lastRaw + 540) % 360) - 180;
+    if (delta > 0) trackedRotation += delta;
+    lastRaw = raw;
+    const tickIndex = Math.floor(trackedRotation / sliceDegrees);
+    if (tickIndex > lastTickIndex) {
+      lastTickIndex = tickIndex;
+      playWheelTick();
+    }
+    spinTickFrame = requestAnimationFrame(step);
+  }
+  spinTickFrame = requestAnimationFrame(step);
+}
+
+function triggerCelebration() {
+  const layer = document.getElementById("celebration-layer");
+  const result = document.getElementById("idea-result");
+  if (!layer || !result) return;
+  if (celebrationCleanupTimer) clearTimeout(celebrationCleanupTimer);
+  layer.innerHTML = "";
+  result.classList.remove("celebrating");
+  if (!wheelCelebrationEnabled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  void result.offsetWidth;
+  result.classList.add("celebrating");
+  const colors = ["#ff806d", "#ffd879", "#a7d8c2", "#a8c9ec", "#c8b3e8", "#f9b9be"];
+  const shapes = ["dot", "ribbon", "spark"];
+  const sparks = ["✦", "✿", "♡"];
+  const pieces = [];
+  for (let i = 0; i < 24; i++) {
+    const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.25;
+    const distance = 75 + Math.random() * 115;
+    const tx = Math.round(Math.cos(angle) * distance);
+    const ty = Math.round(Math.sin(angle) * distance - 18);
+    const rot = Math.round((Math.random() - 0.5) * 420);
+    const delay = Math.round(Math.random() * 140);
+    const duration = Math.round(950 + Math.random() * 400);
+    const color = colors[i % colors.length];
+    const shape = shapes[i % shapes.length];
+    const style = `--tx:${tx}px;--ty:${ty}px;--rot:${rot}deg;--delay:${delay}ms;--duration:${duration}ms;${shape === "spark" ? `color:${color}` : `background:${color}`}`;
+    const symbol = shape === "spark" ? sparks[i % sparks.length] : "";
+    pieces.push(`<span class="confetti-piece confetti-${shape}" style="${style}">${symbol}</span>`);
+  }
+  layer.innerHTML = pieces.join("");
+  celebrationCleanupTimer = window.setTimeout(() => {
+    layer.innerHTML = "";
+    result.classList.remove("celebrating");
+  }, 1500);
+}
+
 function spinWheel() {
   if (spinning) return;
   const availableCategories = categories.filter(category =>
@@ -1617,6 +1796,7 @@ function spinWheel() {
   spinning = true;
   spinButton.disabled = true;
   spinStatus.textContent = "Spinning up a little adventure…";
+  if (wheelSoundEnabled) getWheelAudioContext();
   const category = availableCategories[Math.floor(Math.random() * availableCategories.length)];
   const categoryIndex = availableCategories.indexOf(category);
   const options = getAvailableActivities().filter(activity => activity.category === category.id);
@@ -1625,14 +1805,23 @@ function spinWheel() {
   const targetDegrees = 360 - (categoryIndex + .5) * sliceDegrees;
   const currentDegrees = ((wheelRotation % 360) + 360) % 360;
   const extraDegrees = 360 * (5 + Math.floor(Math.random() * 3));
+  const startRotation = wheelRotation;
   wheelRotation += extraDegrees + ((targetDegrees - currentDegrees + 360) % 360);
   wheel.style.transform = `rotate(${wheelRotation}deg)`;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefersReducedMotion) trackSpinTicks(sliceDegrees, startRotation);
   window.setTimeout(() => {
+    if (spinTickFrame) {
+      cancelAnimationFrame(spinTickFrame);
+      spinTickFrame = null;
+    }
     renderIdea(activity);
     spinning = false;
     drawWheel();
     updateSpinAvailability();
-  }, 4450);
+    playCelebrationChime();
+    triggerCelebration();
+  }, prefersReducedMotion ? 60 : 4450);
 }
 
 function showActivity(activityId) {
@@ -1690,6 +1879,20 @@ document.getElementById("dialog-content").addEventListener("click", event => {
 });
 spinButton.addEventListener("click", spinWheel);
 document.getElementById("another-button").addEventListener("click", spinWheel);
+document.getElementById("wheel-sound-toggle").addEventListener("click", () => {
+  wheelSoundEnabled = !wheelSoundEnabled;
+  saveWheelPrefs(false);
+  if (wheelSoundEnabled) playWheelTick();
+});
+document.getElementById("pref-wheel-sound").addEventListener("change", event => {
+  wheelSoundEnabled = event.target.checked;
+  saveWheelPrefs();
+  if (wheelSoundEnabled) playWheelTick();
+});
+document.getElementById("pref-wheel-celebration").addEventListener("change", event => {
+  wheelCelebrationEnabled = event.target.checked;
+  saveWheelPrefs();
+});
 document.getElementById("open-result-button").addEventListener("click", () => currentActivity && showActivity(currentActivity.id));
 document.getElementById("dialog-close").addEventListener("click", () => document.getElementById("activity-dialog").close());
 document.getElementById("activity-dialog").addEventListener("click", event => {

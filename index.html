@@ -46,7 +46,19 @@
             <section class="wheel-card" aria-label="Random activity spinner">
               <div class="wheel-heading">
                 <span class="mini-label">THE BIG IDEA WHEEL</span>
-                <span class="wheel-hint">Where will it take us?</span>
+                <div class="wheel-heading-actions">
+                  <button type="button" class="sound-toggle-button" id="wheel-sound-toggle" aria-pressed="true" aria-label="Mute wheel sound" title="Wheel sound on (click to mute)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path class="speaker-body" d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/>
+                      <path class="speaker-waves" d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18.3 6.2a8 8 0 0 1 0 11.6"/>
+                      <g class="mute-mark" stroke="#dc4c4c" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="5" y1="5" x2="19" y2="19"/>
+                      </g>
+                    </svg>
+                  </button>
+                  <span class="wheel-hint">Where will it take us?</span>
+                </div>
               </div>
               <div class="wheel-wrap">
                 <span class="wheel-pointer" aria-hidden="true"></span>
@@ -58,6 +70,7 @@
             </section>
 
             <section class="idea-card" id="idea-card" aria-live="polite" aria-label="Your activity idea">
+              <div class="celebration-layer" id="celebration-layer" aria-hidden="true"></div>
               <div class="idea-empty" id="idea-empty">
                 <span class="empty-illustration" aria-hidden="true">🎈</span>
                 <span class="mini-label">YOUR NEXT LITTLE ADVENTURE</span>
@@ -159,6 +172,25 @@
             <span class="emoji-selection-label" id="emoji-selection-label">Choose an emoji</span>
             <button type="button" class="copy-emoji-button" id="copy-emoji-button" disabled>Copy</button>
             <button type="button" class="use-avatar-button" id="use-avatar-button" disabled>Use as family avatar</button>
+          </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="wheel-effects-heading">
+          <div class="settings-section-heading">
+            <div>
+              <h3 id="wheel-effects-heading">Wheel sound &amp; celebration</h3>
+              <p>Turn gentle spin sounds or landing confetti on or off anytime.</p>
+            </div>
+          </div>
+          <div class="wheel-pref-list">
+            <label class="blocked-category">
+              <input type="checkbox" id="pref-wheel-sound" checked>
+              <span><b>🔊 Wheel sound effects</b><small>Soft ticks while spinning and a gentle chime when it lands</small></span>
+            </label>
+            <label class="blocked-category">
+              <input type="checkbox" id="pref-wheel-celebration" checked>
+              <span><b>🎉 Landing celebration</b><small>Festive pastel confetti burst when an adventure is picked</small></span>
+            </label>
           </div>
         </section>
 
