@@ -7,7 +7,8 @@ const categories = [
   { id: "music", name: "Music & dance", shortName: "Music & dance", emoji: "🎶", color: "#f8dcec", wheelColor: "#e5acd1", text: "#68465f", description: "Sing, sway, and play" },
   { id: "imagination", name: "Imagination", shortName: "Imagination", emoji: "🧚", color: "#ece3fb", wheelColor: "#c5aee9", text: "#55466c", description: "Pretend, wonder, and dream" },
   { id: "nature", name: "Nature & Outdoors", shortName: "Nature & Outdoors", emoji: "🌳", color: "#e3efdc", wheelColor: "#a8ce91", text: "#465b3e", description: "Explore the world outside" },
-  { id: "quiet", name: "Quiet Time", shortName: "Quiet Time", emoji: "🌙", color: "#e4e9fb", wheelColor: "#aeb9e9", text: "#46516f", description: "Rest, read, and recharge" }
+  { id: "quiet", name: "Quiet Time", shortName: "Quiet Time", emoji: "🌙", color: "#e4e9fb", wheelColor: "#aeb9e9", text: "#46516f", description: "Rest, read, and recharge" },
+  { id: "christmas", name: "Christmas", shortName: "Christmas", emoji: "🎄", color: "#e1f0df", wheelColor: "#83bd91", text: "#3d6047", description: "Make merry memories together" }
 ];
 
 const activities = [
@@ -286,6 +287,11 @@ const activityRecipes = {
     materials: ["A comfortable, clear place to sit", "Favorite sturdy picture book or large stuffed animal", "Soft cushion (optional)"],
     steps: ["Settle together in a comfortable place for a short quiet moment with {title}.", "Offer one simple choice, such as which book, picture, or stuffed friend to include.", "Read, look, listen, or rest together at your child's pace.", "Pause if your child wants to move, talk, or switch activities; quiet participation is optional.", "Finish whenever your child is ready and put away anything you used."],
     tip: "A grown-up stays with the child. Keep pillows and blankets away from faces, supervise fabrics and toys, and let the child move or stop whenever they want."
+  },
+  christmas: {
+    materials: ["Large paper or sturdy picture cards", "Chunky washable crayons", "Large age-appropriate Christmas decorations or toys", "A grown-up-prepared, allergy-safe snack (optional)"],
+    steps: ["Choose a comfortable, clear place and gather the safe materials for {title}.", "A grown-up checks decorations, toys, food, and the space for age-appropriate safety before starting.", "Show one simple example, then let your child choose colors, characters, or what happens next.", "Enjoy the activity together at your child's pace; a grown-up handles any cutting, heat, or small decorations.", "Share your favorite part and put everything away safely when you are finished."],
+    tip: "A grown-up supervises closely, checks for choking hazards and food allergies, and handles scissors, hot food, lights, and fragile decorations. Keep small ornaments, batteries, cords, and breakable items out of children's reach."
   }
 };
 
@@ -570,7 +576,7 @@ function createCategoryActivities(categoryId, ideas) {
       category: categoryId,
       title,
       emoji,
-      time: categoryId === "imagination" || categoryId === "crafts" ? "15 min" : "10 min",
+      time: categoryId === "imagination" || categoryId === "crafts" || categoryId === "christmas" ? "15 min" : "10 min",
       age: "Ages 2+",
       description,
       materials: [...recipe.materials],
@@ -1055,6 +1061,109 @@ const finalActivityIdeas = {
   ]
 };
 
+finalActivityIdeas.christmas = [
+  ["christmas-paper-chain", "Christmas Paper Chain", "🔗", "Loop wide red, green, and colorful paper strips into a festive chain with a grown-up."],
+  ["christmas-tree-shape-collage", "Christmas Tree Shape Collage", "🎄", "Arrange large paper triangles and circles into a bright holiday tree picture."],
+  ["christmas-card-for-family", "A Christmas Card for Family", "💌", "Draw a cheerful holiday picture for someone your family cares about."],
+  ["paper-plate-snowman", "Paper Plate Snow Friend", "⛄", "Decorate large paper circles to make a smiling snow friend."],
+  ["christmas-window-picture", "Christmas Window Picture", "🪟", "Draw festive shapes on paper to display near a window."],
+  ["paper-star-garland", "Paper Star Garland", "⭐", "Color large paper stars while a grown-up helps arrange them for display."],
+  ["holiday-wrapping-paper-stamps", "Holiday Wrapping Paper Prints", "🎁", "Stamp broad shapes onto paper to make your own festive wrapping paper."],
+  ["christmas-sock-puppet", "Christmas Sock Puppet", "🧦", "Turn a clean sock into a friendly holiday character using large decorations."],
+  ["holiday-color-mixing", "Holiday Color Mixing", "🎨", "Explore what happens when washable red, green, and white paint meet on paper."],
+  ["paper-bag-reindeer", "Paper Bag Reindeer Friend", "🦌", "Draw a reindeer face on a paper bag and give it a friendly name."],
+  ["christmas-tree-fingerprint-art", "Christmas Tree Dot Art", "🌲", "Make a tree picture using big crayon dots or grown-up-supervised washable paint."],
+  ["holiday-shape-suncatcher", "Holiday Shape Suncatcher", "☀️", "Arrange large tissue-paper shapes on clear contact paper for a window decoration."],
+  ["paper-snowflake-coloring", "Colorful Paper Snowflakes", "❄️", "Color large snowflake shapes that a grown-up has prepared ahead of time."],
+  ["christmas-bookmark-craft", "Christmas Book Bookmark", "📚", "Decorate a wide paper bookmark with festive colors and large drawings."],
+  ["holiday-gift-tag-art", "Holiday Gift Tag Art", "🏷️", "Draw pictures on large gift tags while a grown-up handles any cutting."],
+  ["christmas-lights-drawing", "Draw a String of Lights", "💡", "Draw a curvy line and add big colorful circles as pretend holiday lights."],
+  ["reindeer-antler-handprint", "Reindeer Antler Picture", "🦌", "Trace a grown-up-guided hand shape on paper and turn it into reindeer antlers."],
+  ["paper-cup-free-bell-collage", "Holiday Bell Picture", "🔔", "Make a bell picture from large paper shapes and chunky crayons."],
+  ["christmas-tree-texture-collage", "Textured Tree Picture", "🌟", "Add large paper and fabric textures to a tree drawing with washable glue."],
+  ["holiday-family-portrait", "Festive Family Portrait", "👨‍👩‍👧", "Draw your family celebrating together and choose a favorite color for each person."],
+  ["christmas-story-stone-painting", "Paint a Story Picture", "🖌️", "Paint a holiday picture on paper while a grown-up keeps small stones safely out of reach."],
+  ["paper-tube-candy-cane-art", "Candy Cane Paper Craft", "🍬", "Color a large candy-cane outline with broad red and white stripes."],
+  ["holiday-paper-fan-tree", "Folded Paper Tree", "🎄", "Color and fold wide paper pleats with a grown-up to form a festive tree."],
+  ["christmas-sponge-stamp-cards", "Holiday Sponge-Print Cards", "🧽", "Use a large sponge shape to print simple holiday pictures on cards."],
+  ["paper-wreath-color-collage", "Paper Wreath Collage", "💚", "Glue large green paper shapes in a circle to make a cheerful wreath picture."],
+  ["christmas-picture-puzzle", "Christmas Picture Puzzle", "🧩", "Draw a holiday picture and ask a grown-up to turn it into a few large puzzle pieces."],
+  ["holiday-tree-branch-drawing", "Draw a Decorated Tree", "🖍️", "Draw a Christmas tree and add large drawn ornaments in favorite colors."],
+  ["paper-gingerbread-house", "Paper Gingerbread House", "🏠", "Draw and decorate a pretend gingerbread house without using small candies."],
+  ["christmas-paper-chain-pattern", "Holiday Chain Color Pattern", "🔴", "Build a paper chain that repeats a simple red, green, and another-color pattern."],
+  ["holiday-card-sticker-scene", "Holiday Sticker Scene", "⭐", "Arrange large child-safe stickers into a winter or Christmas scene."],
+  ["christmas-tree-counting", "Count the Tree Decorations", "🔢", "Count large drawn circles on a paper Christmas tree together."],
+  ["match-holiday-color-cards", "Match Christmas Colors", "🟥", "Match large red, green, gold, and other color cards to safe objects nearby."],
+  ["holiday-picture-book-search", "Christmas Book Picture Hunt", "📖", "Find familiar holiday pictures together in a sturdy storybook."],
+  ["count-the-paper-snowflakes", "Count the Snowflakes", "❄️", "Count a few large paper snowflakes while pointing to each one."],
+  ["christmas-shape-sort", "Sort the Holiday Shapes", "🔺", "Sort large paper trees, stars, circles, and gift shapes into groups."],
+  ["reindeer-number-match", "Reindeer Number Match", "🦌", "Match a large number card to that many drawn reindeer noses."],
+  ["holiday-first-letter-hunt", "Holiday Letter Hunt", "🔤", "Find a familiar letter in a Christmas card or picture book."],
+  ["christmas-story-sequence", "Put the Holiday Story in Order", "📚", "Arrange three simple holiday picture cards from beginning to end."],
+  ["big-small-gift-compare", "Big Gift, Little Gift", "🎁", "Compare two empty wrapped boxes with a grown-up and decide which is bigger."],
+  ["holiday-sound-listening", "Listen for Holiday Sounds", "👂", "Listen for gentle seasonal sounds and describe what you hear."],
+  ["christmas-tree-counting-walk", "Count Trees on a Walk", "🌲", "With a grown-up, count Christmas trees or evergreen shapes seen from a safe path."],
+  ["holiday-cookie-shape-talk", "Cookie Shape Match", "🍪", "Match large paper cookie shapes by shape and color before snack time."],
+  ["christmas-greeting-name-practice", "Practice a Holiday Greeting", "👋", "Say or sign a friendly holiday hello to a family member or stuffed friend."],
+  ["holiday-light-pattern-match", "Holiday Light Patterns", "💡", "Copy a simple color pattern using large paper circles instead of real lights."],
+  ["santa-sleigh-counting", "Count the Sleigh Gifts", "🛷", "Count large drawn presents in a pretend sleigh picture."],
+  ["christmas-tree-shape-build", "Build a Tree from Shapes", "🔺", "Arrange large triangles and rectangles to build a Christmas tree picture."],
+  ["holiday-animal-home-match", "Match Holiday Animals to Homes", "🐧", "Match familiar winter animal pictures to places where they might live."],
+  ["christmas-name-card-tracing", "Trace a Name on a Card", "✍️", "Trace a large first letter or name on a holiday card with a chunky crayon."],
+  ["holiday-up-down-directions", "Holiday Up and Down", "⬆️", "Place a large paper star above or below a tree picture and name its position."],
+  ["count-the-family-holiday-waves", "Count Holiday Waves", "👋", "Wave hello to family members or toys and count each friendly wave."],
+  ["decorate-a-soft-snack-plate", "Decorate a Snack Plate", "🍽️", "Arrange a grown-up-prepared, allergy-safe snack into a simple festive picture."],
+  ["stir-cool-holiday-oatmeal", "Stir Cozy Holiday Oats", "🥣", "Stir a little cinnamon into cooled oatmeal after a grown-up checks ingredients."],
+  ["banana-snowman-snack-plate", "Banana Snow Friend Plate", "🍌", "Arrange safely prepared banana pieces into a snow-friend picture on a plate."],
+  ["christmas-yogurt-color-swirl", "Holiday Yogurt Swirl", "🥄", "Swirl smooth fruit puree into yogurt and notice the festive colors."],
+  ["soft-gingerbread-play-dough", "Pretend Gingerbread Bakery", "🧁", "Shape age-appropriate playdough into pretend holiday treats; do not eat it."],
+  ["decorate-a-cooled-pancake-tree", "Pancake Tree Snack", "🥞", "Decorate a cooled age-appropriate pancake with soft fruit prepared by a grown-up."],
+  ["holiday-fruit-color-cup", "Holiday Fruit Color Cup", "🍓", "Layer safely prepared soft fruit in a cup with a grown-up's help."],
+  ["stir-cinnamon-applesauce", "Applesauce Spice Swirl", "🍎", "Stir a tiny pinch of cinnamon into a familiar serving of applesauce."],
+  ["soft-cheese-star-toast", "Star Toast Snack", "⭐", "A grown-up prepares soft toast in a safe shape and helps spread a familiar topping."],
+  ["christmas-soup-spoon-helper", "Cozy Soup Spoon Helper", "🥣", "Help stir soup after a grown-up has cooked it and cooled it to a safe temperature."],
+  ["holiday-pita-tree-snack", "Pita Tree Snack", "🌲", "Arrange soft, safely prepared toppings on a pita to make a tree-shaped snack."],
+  ["christmas-cookie-scent-noticing", "Holiday Baking Smells", "👃", "From a safe distance, notice the smell while a grown-up prepares holiday baking."],
+  ["soft-fruit-gift-box-snack", "Fruit Gift Box Plate", "🎁", "Arrange safely cut soft fruit into a pretend present shape on a plate."],
+  ["holiday-color-soft-cheese-spread", "Festive Spread Helper", "🥄", "Spread a thin layer of a familiar safe topping on an age-appropriate soft base."],
+  ["christmas-carol-clap-along", "Christmas Carol Clap-Along", "👏", "Clap gently to a familiar holiday tune at a comfortable volume."],
+  ["reindeer-antler-stretch", "Reindeer Reach and Stretch", "🦌", "Reach gently like reindeer antlers while standing or sitting comfortably."],
+  ["sleigh-delivery-walk", "Sleigh Delivery Walk", "🛷", "Carry a large stuffed animal along a short, clear route for pretend delivery."],
+  ["snowflake-sway-dance", "Snowflake Sway Dance", "❄️", "Sway gently like falling snow to a calm seasonal song."],
+  ["freeze-like-a-snowman", "Freeze Like a Snow Friend", "⛄", "Dance gently and pause in a comfortable still pose when the music stops."],
+  ["holiday-scarf-parade", "Holiday Scarf Parade", "🧣", "Follow a grown-up-held short scarf in a slow, safe family parade."],
+  ["teddy-gift-delivery-route", "Teddy's Present Delivery", "📦", "Walk a toy along a clear path and deliver large pretend presents to other toys."],
+  ["bells-free-rhythm-tapping", "Quiet Holiday Rhythm Taps", "🥁", "Tap a soft cushion gently to make a calm festive beat."],
+  ["reindeer-copy-my-moves", "Copy the Reindeer", "🦌", "Take turns choosing gentle reindeer movements for the other person to copy."],
+  ["holiday-color-card-march", "March to a Holiday Color", "🎨", "Walk carefully in place when a grown-up shows a chosen festive color card."],
+  ["family-christmas-name-song", "Sing a Family Holiday Hello", "🎶", "Make up a short gentle holiday greeting song using family members' names."],
+  ["christmas-tree-teddy-story", "Teddy Visits the Christmas Tree", "🧸", "Invent a gentle story about a stuffed friend admiring a tree from a safe distance."],
+  ["santa-helper-pretend-mail", "Pretend North Pole Mail", "✉️", "Draw a pretend letter and deliver it to a toy mailbox with a grown-up."],
+  ["holiday-stuffed-animal-party", "Stuffed Friends' Holiday Party", "🎉", "Invite favorite toys to a pretend party and let each choose a friendly greeting."],
+  ["christmas-train-to-grandmas", "Make-Believe Holiday Train", "🚂", "Pretend to ride a train to visit a loved one and name the stops along the way."],
+  ["reindeer-kindness-helper", "Reindeer Kindness Mission", "💛", "Imagine helping a reindeer friend deliver a kind message to someone."],
+  ["winter-animal-welcome-center", "Winter Animal Welcome Center", "🐧", "Set up a pretend cozy place where toy animals can rest from snowy weather."],
+  ["holiday-bakery-pretend-menu", "Pretend Holiday Bakery Menu", "🍪", "Draw a menu of imaginary treats for a friendly pretend bakery."],
+  ["christmas-star-wish-story", "A Star's Kind Wish", "🌟", "Make up a gentle story about a star helping someone feel welcome."],
+  ["toy-sleigh-ride-story", "Stuffed Friend Sleigh Ride", "🛷", "Take toys on an imaginary sleigh ride while staying safely on the floor."],
+  ["holiday-hotel-for-toys", "Holiday Toy Hotel", "🏨", "Welcome stuffed guests to a pretend holiday hotel with cozy floor-level resting spots."],
+  ["gingerbread-house-story-drawing", "Draw a Gingerbread House", "🏠", "Draw a pretend gingerbread house and imagine who might live there."],
+  ["north-pole-animal-post-office", "North Pole Animal Post Office", "📮", "Pretend to sort large paper letters for friendly toy animals."],
+  ["christmas-tree-light-imagination", "Imagine the Tree Lights", "✨", "Imagine what colors a tree might glow without touching real lights or cords."],
+  ["holiday-present-for-a-toy", "Choose a Toy's Pretend Gift", "🎁", "Draw a pretend present for a stuffed friend and tell why it suits them."],
+  ["friendly-snowman-neighbor-story", "The Snow Friend Next Door", "☃️", "Invent a kind story about a snow friend meeting a new neighbor."],
+  ["christmas-wish-picture", "Draw a Kind Holiday Wish", "💌", "Draw a kind wish for someone you care about; sharing it is optional."],
+  ["quiet-holiday-book-look", "Quiet Holiday Book Look", "📖", "Choose one favorite picture in a holiday book and enjoy a calm moment together."],
+  ["soft-christmas-song-listening", "Listen to a Gentle Carol", "🎵", "Listen to a short familiar holiday song at a comfortable grown-up-controlled volume."],
+  ["watch-safe-holiday-lights", "Look at Holiday Lights", "💡", "Admire decorations from a safe distance with a grown-up; do not touch cords or bulbs."],
+  ["cozy-snowy-window-watch", "Snowy Window Watch", "🪟", "Watch winter weather through a closed window while sitting comfortably with a grown-up."],
+  ["quiet-count-tree-colors", "Quiet Tree Color Search", "🎄", "Look at a safely placed tree and count colors in large decorations from a grown-up's lap or nearby seat."],
+  ["holiday-thankful-picture", "Draw Someone You're Thankful For", "💛", "Draw a person or pet you appreciate and share your picture if you want."],
+  ["soft-toy-goodnight-carol", "Teddy's Goodnight Carol", "🌙", "Hum a gentle holiday tune and say goodnight to a stuffed friend."],
+  ["quiet-holiday-shape-noticing", "Find a Holiday Shape", "⭐", "Notice one large star, circle, or tree shape in a holiday picture."],
+  ["family-holiday-memory-chat", "Share a Cozy Holiday Memory", "🗣️", "Talk about a favorite family tradition or imagine a new cozy one together."],
+];
+
 for (const [categoryId, ideas] of Object.entries(finalActivityIdeas)) {
   activities.push(...createCategoryActivities(categoryId, ideas));
 }
@@ -1408,7 +1517,8 @@ function drawWheel() {
       music: ["MUSIC", "& DANCE"],
       imagination: ["IMAGI-", "NATION"],
       nature: ["NATURE", "& OUT-", "DOORS"],
-      quiet: ["QUIET", "TIME"]
+      quiet: ["QUIET", "TIME"],
+      christmas: ["MERRY", "MAKING"]
     };
     const labelLines = wheelLabels[category.id];
     labelLines.forEach((line, lineIndex) => context.fillText(line, 0, 9 + lineIndex * (wheelCategories.length > 6 ? 12 : 15)));
