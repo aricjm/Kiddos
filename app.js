@@ -1926,9 +1926,14 @@ function getWheelAudioContext() {
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   if (!AudioCtx) return null;
   try {
-    if (!wheelAudioContext) wheelAudioContext = new AudioCtx();
-    if (wheelAudioContext.state === "suspended") {
-      wheelAudioContext.resume().catch(() => {});
+    // Short wheel and timer effects should behave like notification sounds on iOS.
+    // Set this only after an explicit sound-related user action.
+    if (navigator.audioSession && navigator.audioSession.type !== "transient") {
+      try { navigator.audioSession.type = "transient"; } catch (error) { /* Browser does not allow changing the session type. */ }
+    }
+    if (!wheelAudioContext || wheelAudioContext.state === "closed") wheelAudioContext = new AudioCtx();
+    if (wheelAudioContext.state !== "running") {
+      wheelAudioContext.resume().catch(error => console.warn("Could not resume sound playback.", error));
     }
     return wheelAudioContext;
   } catch (error) {
@@ -2252,6 +2257,11 @@ document.getElementById("dialog-content").addEventListener("click", event => {
 });
 spinButton.addEventListener("click", spinWheel);
 document.getElementById("another-button").addEventListener("click", spinWheel);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && wheelSoundEnabled && wheelAudioContext && wheelAudioContext.state !== "running") {
+    getWheelAudioContext();
+  }
+});
 document.getElementById("wheel-sound-toggle").addEventListener("click", () => {
   wheelSoundEnabled = !wheelSoundEnabled;
   saveWheelPrefs(false);
