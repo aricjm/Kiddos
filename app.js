@@ -2079,7 +2079,10 @@ function spinWheel() {
   spinning = true;
   spinButton.disabled = true;
   spinStatus.textContent = "Spinning up a little adventure…";
-  if (wheelSoundEnabled) getWheelAudioContext();
+  if (wheelSoundEnabled) {
+    getWheelAudioContext();
+    playWheelTick();
+  }
   const category = availableCategories[Math.floor(Math.random() * availableCategories.length)];
   const categoryIndex = availableCategories.indexOf(category);
   const categoryOptions = wheelActivities.filter(activity => activity.category === category.id);
