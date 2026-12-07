@@ -1926,10 +1926,10 @@ function getWheelAudioContext() {
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   if (!AudioCtx) return null;
   try {
-    // Short wheel and timer effects should behave like notification sounds on iOS.
-    // Set this only after an explicit sound-related user action.
-    if (navigator.audioSession && navigator.audioSession.type !== "transient") {
-      try { navigator.audioSession.type = "transient"; } catch (error) { /* Browser does not allow changing the session type. */ }
+    // Apply a playback session only after the user explicitly starts or enables sound.
+    // This lets iOS play effects while Silent Mode is on.
+    if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+      try { navigator.audioSession.type = "playback"; } catch (error) { /* Browser does not allow changing the session type. */ }
     }
     if (!wheelAudioContext || wheelAudioContext.state === "closed") wheelAudioContext = new AudioCtx();
     if (wheelAudioContext.state !== "running") {
@@ -1953,12 +1953,12 @@ function playWheelTick() {
     oscillator.type = "triangle";
     oscillator.frequency.setValueAtTime(700, now);
     oscillator.frequency.exponentialRampToValueAtTime(300, now + 0.028);
-    gain.gain.setValueAtTime(0.045, now);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+    gain.gain.setValueAtTime(0.13, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
     oscillator.connect(gain);
     gain.connect(audioCtx.destination);
     oscillator.start(now);
-    oscillator.stop(now + 0.035);
+    oscillator.stop(now + 0.075);
   } catch (error) {
     console.error("Could not play wheel tick.", error);
   }
@@ -1992,7 +1992,7 @@ function playCelebrationChime(categoryId) {
       oscillator.frequency.setValueAtTime(frequency, noteStart);
       if (slideTo) oscillator.frequency.exponentialRampToValueAtTime(slideTo, noteStart + duration * 0.85);
       gain.gain.setValueAtTime(0.0001, noteStart);
-      gain.gain.linearRampToValueAtTime(melody.gain, noteStart + 0.015);
+      gain.gain.linearRampToValueAtTime(Math.min(melody.gain * 2.2, 0.14), noteStart + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + duration);
       oscillator.connect(gain);
       gain.connect(audioCtx.destination);
